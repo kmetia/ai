@@ -7,8 +7,7 @@
             [kmet.ai.auth :as auth]
             [kmet.ai.aws-sigv4 :as aws-sigv4]
             [kmet.ai.google-adc :as google-adc]
-            [kmet.app.config :as cfg]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- with-auth-file
   "Run F with the agent dir (and thus auth.edn) redirected to a temp dir and
@@ -195,17 +194,6 @@
           (doseq [f futs] @f)
           (t/is (= {:deepseek {:key "sk-1"} :opencode-go {:key "ok-1"}}
                    (edn/read-string (slurp path)))))))))
-
-;; ─── config delegation ─────────────────────────────────────────────────────
-
-(t/deftest test-config-get-api-key-delegates
-  (t/testing "cfg/get-api-key resolves through kmet.ai.auth (Phase 3)"
-    (with-redefs [auth/auth-atom (atom {:deepseek {:key "file-key"}})
-                  auth/getenv (fn [_] nil)]
-      (t/is (= "file-key" (cfg/get-api-key :deepseek))))
-    (with-redefs [auth/auth-atom (atom {})
-                  auth/getenv (fn [_] nil)]
-      (t/is (nil? (cfg/get-api-key :deepseek))))))
 
 ;; ─── Phase 9: anthropic auth-token variants ────────────────────────────────
 

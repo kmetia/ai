@@ -7,14 +7,14 @@
   (:require [clojure.test :as t :refer [deftest is]]
             [clojure.string :as str]
             [babashka.fs :as fs]
-            [kmet.tasks.source-reader :as sr]))
+            [kmet.ai.test-reader :as sr]))
 
 (defn- ai-files []
   (letfn [(walk [dir]
             (mapcat (fn [f]
                       (if (fs/directory? f) (walk f) [f]))
                     (fs/list-dir dir)))]
-    (->> (walk "modules/ai/src/kmet/ai")
+    (->> (walk "src/kmet/ai")
          (filter #(re-find #"\.clj[ca]?$" (str %)))
          (map str))))
 

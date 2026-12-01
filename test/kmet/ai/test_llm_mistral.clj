@@ -3,7 +3,7 @@
   (:require [clojure.test :as t]
             [kmet.ai.api.shared :as shared]
             [kmet.ai.api.mistral-conversations :as mistral]
-            [kmet.app.tools.tool :as tools]))
+            [kmet.ai.test-tools :as tools]))
 
 ;; ─── Mistral conversations ────────────────────────────────────────────────
 

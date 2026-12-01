@@ -9,7 +9,7 @@
             [kmet.ai.auth :as auth]
             [kmet.ai.oauth :as oauth]
             [kmet.ai.config-value :as dynamic-value]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 ;; ─── Registry semantics (pi: MutableModels) ────────────────────────────────
 

@@ -9,7 +9,7 @@
             [babashka.fs :as fs]
             [clojure.string :as str]
             [kmet.ai.aws-sigv4 :as aws]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- hex->bytes
   "Parse lowercase hex into a byte array (portable replacement for

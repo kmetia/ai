@@ -1,8 +1,8 @@
 ;; Provider catalog generator (pi: packages/ai/scripts/generate-models.ts,
 ;; ported to kmet's 41 providers) — fetches models.dev + the live provider
 ;; catalogs and writes the per-provider EDN files + manifest. The pipeline is
-;; target-agnostic: `bb generate-models` (via kmet.tasks.generate-models,
-;; which drives this namespace plus kmet.ai.image-model-gen) regenerates the
+;; target-agnostic: this project's `bb generate-models` task (which drives
+;; this namespace plus kmet.ai.image-model-gen) regenerates the
 ;; committed src/kmet/ai/model_data (and image_model_data);
 ;; `kmet --generate-models` runs the same pipelines into the user-level caches
 ;; (~/.kmet/agent/models-cache, kmet.ai.models/default-models-cache-dir, and
@@ -274,7 +274,7 @@
   "Committed catalog directory, relative to the project root (the bb tasks and
    committed-data validation run from there). The packaged `--generate-models`
    path never reads it: bundled catalogs are classpath resources."
-  "modules/ai/src/kmet/ai/model_data")
+  "src/kmet/ai/model_data")
 
 ;; ─── Small helpers ─────────────────────────────────────────────────────────
 

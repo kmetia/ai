@@ -10,7 +10,7 @@
             [kmet.ai.image-model-gen :as gen-image-models]
             [kmet.ai.image-models :as im]
             [kmet.net.http :as http]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- validate-committed!
   "Run the generator's offline validation over the committed catalog."

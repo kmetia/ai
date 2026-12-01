@@ -4,7 +4,7 @@
 ;; `kmet --generate-models`, the user-level cache
 ;; (<agent-dir>/image-models-cache/image-models.edn), which
 ;; kmet.ai.image-models prefers over the bundled catalog when strictly newer.
-;; The pipeline is target-agnostic; the bb task (kmet.tasks.generate-models)
+;; The pipeline is target-agnostic; this project's bb generate-models task
 ;; drives it together with kmet.ai.model-gen for the provider catalogs.
 ;;
 ;; Keeps models whose output modalities include "image"; input/output
@@ -31,7 +31,7 @@
 (def data-dir
   "Committed image catalog directory, relative to the project root (bb tasks
    run from there)."
-  "modules/ai/src/kmet/ai/image_model_data")
+  "src/kmet/ai/image_model_data")
 
 (defn catalog-path
   "The image catalog file inside DIR."

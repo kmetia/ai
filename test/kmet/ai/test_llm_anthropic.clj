@@ -10,7 +10,7 @@
             [kmet.ai.api.shared :as shared]
             [kmet.ai.api.anthropic-messages :as anthropic]
             [kmet.ai.models :as m]
-            [kmet.app.tools.tool :as tools]))
+            [kmet.ai.test-tools :as tools]))
 
 ;; ─── Phase 9: anthropic auth-token (Authorization: Bearer) ─────────────────
 
@@ -286,7 +286,7 @@
     ;; must stay active until the future completes
     (with-redefs [shared/getenv (fn [_] nil)]
       @(llm/send-message {:provider :cloudflare-workers-ai
-                          :model "@cf/moonshotai/kimi-k2.6"
+                          :model "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
                           :api-key "k"
                           :on-error (fn [e] (swap! errors conj e))}))
     (t/is (= ["Cloudflare requires the env vars: CLOUDFLARE_ACCOUNT_ID"] @errors)

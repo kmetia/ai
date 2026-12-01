@@ -6,7 +6,7 @@
             [clojure.string :as str]
             [babashka.fs :as fs]
             [kmet.ai.model-config :as mc]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- with-models-edn-paths
   "Run F with models.edn redirected to a temp global/project pair.

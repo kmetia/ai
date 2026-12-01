@@ -2,7 +2,7 @@
   "Phase 1: offline strict validation of the committed provider catalogs +
    manifest hash match (pi check-model-data.ts / validateModelDataDirectory).
 
-   The generator (kmet.ai.model-gen, entered via kmet.tasks.generate-models)
+   The generator (kmet.ai.model-gen)
    is the single source of truth for the strict per-model validation; this
    test runs its offline half over the committed files, so
    drift (uncommitted regenerations, hand-edits) is caught in CI without
@@ -17,14 +17,14 @@
             [kmet.ai.model-gen :as mg]
             [kmet.host.concurrent :as concurrent]
             [kmet.net.http :as http]
-            [kmet.tasks.generate-models :as gen-models]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.model-gen :as gen]
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- validate-dir
   "Run the generator's offline validation over DIR (defaults to the committed
    catalog dir) — validate-committed! is a pure read of the catalog files."
   [& [dir]]
-  (let [f gen-models/validate-committed!]
+  (let [f gen/validate-committed!]
     (if dir (f dir) (f))))
 
 (t/deftest test-generator-detection-agrees-with-runtime

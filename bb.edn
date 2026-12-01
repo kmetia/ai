@@ -1,0 +1,51 @@
+{:paths ["src" "test"]
+ :deps {kmet/host {:local/root "../host"}
+        kmet/net {:local/root "../net"}
+        metosin/malli {:mvn/version "0.20.3"}}
+ :tasks
+ {test {:doc "Run the ai suite"
+        :task (let [run-tests (requiring-resolve 'clojure.test/run-tests)
+                    nss '[kmet.ai.test-api-tools
+                          kmet.ai.test-attribution
+                          kmet.ai.test-auth
+                          kmet.ai.test-aws-sigv4
+                          kmet.ai.test-config-value
+                          kmet.ai.test-constrained-sampling
+                          kmet.ai.test-google-adc
+                          kmet.ai.test-http
+                          kmet.ai.test-image-models
+                          kmet.ai.test-llm-anthropic
+                          kmet.ai.test-llm-bedrock
+                          kmet.ai.test-llm-core
+                          kmet.ai.test-llm-google
+                          kmet.ai.test-llm-mistral
+                          kmet.ai.test-llm-models
+                          kmet.ai.test-message-schema
+                          kmet.ai.test-model-config
+                          kmet.ai.test-model-data
+                          kmet.ai.test-models
+                          kmet.ai.test-provider-composer
+                          kmet.ai.test-self-contained
+                          kmet.ai.test-sse
+                          kmet.ai.test-tool-changes
+                          kmet.ai.test-usage]]
+                (doseq [ns-sym nss] (require ns-sym))
+                (let [{:keys [fail error]} (apply run-tests nss)]
+                  (when (pos? (+ fail error))
+                    (System/exit 1))))}
+  generate-models {:doc "Regenerate the committed provider + image model catalogs (network)"
+                   :requires ([kmet.ai.model-gen :as gen]
+                              [kmet.ai.image-model-gen :as image])
+                   :task (do (gen/generate-and-write! gen/data-dir)
+                             (image/generate-and-write! image/data-dir)
+                             (println "All model catalogs regenerated."))}
+  check-model-data {:doc "Offline validation of committed provider + image catalogs + manifest"
+                    :requires ([kmet.ai.model-gen :as gen]
+                               [kmet.ai.image-model-gen :as image])
+                    :task (let [errors (into (vec (gen/validate-committed!))
+                                             (image/validate-committed!))]
+                            (if (seq errors)
+                              (do (println "Invalid model data:")
+                                  (doseq [e errors] (println "  -" e))
+                                  (System/exit 1))
+                              (println "Committed model data is valid.")))}}}

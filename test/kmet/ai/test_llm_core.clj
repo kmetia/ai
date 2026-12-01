@@ -9,9 +9,8 @@
             [kmet.ai.api.shared :as shared]
             [kmet.ai.api.openai-responses :as responses]
             [kmet.ai.models :as m]
-            [kmet.app.tools.registry :as tools]
             [kmet.host.concurrent :as concurrent]
-            [kmet.test-utils :as tu]))
+            [kmet.ai.test-tools :as tools]))
 
 ;; ─── Module loads ─────────────────────────────────────────────────────────
 
@@ -135,7 +134,10 @@
 ;; ─── Tool schema consistency ──────────────────────────────────────────────
 
 (t/deftest test-llm-tool-schemas
-  (let [tools (vals (tools/get-all-tools (tu/tool-registry)))]
+  (let [tools [(tools/make-tool :name "read" :description "Read a file"
+                                :params {:path {:type :string :description "path"}})
+               (tools/make-tool :name "bash" :description "Run a command"
+                                :params {:command {:type :string :description "command"}})]]
     (doseq [t tools]
       (let [openai-schema (shared/tool->openai-schema t)
             anthropic-schema (shared/tool->anthropic-schema t)]

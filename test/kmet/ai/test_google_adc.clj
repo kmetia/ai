@@ -8,7 +8,7 @@
             [clojure.string :as str]
             [kmet.ai.google-adc :as adc]
             [kmet.net.http :as http]
-            [kmet.test-tmp :as test-tmp]))
+            [kmet.ai.test-tmp :as test-tmp]))
 
 (defn- generate-keypair
   "A fresh RSA keypair (PEM private key like a service-account file)."
