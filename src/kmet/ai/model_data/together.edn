@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-01T13:20:38Z"
  :provider {:id :together
             :name "Together AI"
             :env-vars ["TOGETHER_API_KEY"]
@@ -378,7 +378,7 @@
     :input [:text :image]
     :cost {:input 0.3 :output 1 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
-    :max-tokens 131072
+    :max-tokens 262144
     :compat {:supports-store false
              :supports-developer-role false
              :supports-reasoning-effort false

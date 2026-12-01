@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-01T13:20:38Z"
  :provider {:id :opencode-go
             :name "OpenCode Go"
             :env-vars ["OPENCODE_API_KEY"]
@@ -314,22 +314,6 @@
              :supports-developer-role false
              :max-tokens-field :max-tokens
              :supports-strict-mode true}}
-   "kimi-k2.7-code"
-   {:id "kimi-k2.7-code"
-    :name "Kimi K2.7 Code"
-    :provider :opencode-go
-    :api :openai-completions
-    :base-url "https://opencode.ai/zen/go/v1"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0.95 :output 4 :cache-read 0.19 :cache-write 0}
-    :context-window 262144
-    :max-tokens 262144
-    :compat {:supports-store false
-             :supports-developer-role false
-             :max-tokens-field :max-tokens
-             :supports-strict-mode true
-             :supports-mid-convo-system-messages true}}
    "kimi-k3"
    {:id "kimi-k3"
     :name "Kimi K3"

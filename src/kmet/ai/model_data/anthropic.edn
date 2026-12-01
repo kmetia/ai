@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-12T19:53:32Z"
+ :generated-at "2026-12-01T13:20:38Z"
  :provider {:id :anthropic
             :name "Anthropic"
             :env-vars ["ANTHROPIC_AUTH_TOKEN" "ANTHROPIC_OAUTH_TOKEN" "ANTHROPIC_API_KEY"]
@@ -181,28 +181,6 @@
     :compat {:supports-mid-convo-system-messages true
              :supports-mid-convo-tool-changes true
              :force-adaptive-thinking true}}
-   "claude-sonnet-4-5"
-   {:id "claude-sonnet-4-5"
-    :name "Claude Sonnet 4.5 (latest)"
-    :provider :anthropic
-    :api :anthropic-messages
-    :base-url "https://api.anthropic.com"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 3 :output 15 :cache-read 0.3 :cache-write 3.75}
-    :context-window 200000
-    :max-tokens 64000}
-   "claude-sonnet-4-5-20250929"
-   {:id "claude-sonnet-4-5-20250929"
-    :name "Claude Sonnet 4.5"
-    :provider :anthropic
-    :api :anthropic-messages
-    :base-url "https://api.anthropic.com"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 3 :output 15 :cache-read 0.3 :cache-write 3.75}
-    :context-window 200000
-    :max-tokens 64000}
    "claude-sonnet-4-6"
    {:id "claude-sonnet-4-6"
     :name "Claude Sonnet 4.6"

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-01T13:20:38Z"
  :provider {:id :mistral
             :name "Mistral"
             :env-vars ["MISTRAL_API_KEY"]
@@ -39,17 +39,6 @@
     :cost {:input 0.3 :output 1.2 :cache-read 0.007 :cache-write 0}
     :context-window 1048576
     :max-tokens 128000}
-   "glm-5-2"
-   {:id "glm-5-2"
-    :name "GLM-5.2"
-    :provider :mistral
-    :api :mistral-conversations
-    :base-url "https://api.mistral.ai"
-    :reasoning true
-    :input [:text]
-    :cost {:input 1.4 :output 4.4 :cache-read 0.14 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 131072}
    "magistral-medium-latest"
    {:id "magistral-medium-latest"
     :name "Magistral Medium (latest)"
@@ -237,17 +226,6 @@
     :cost {:input 0.1 :output 0.3 :cache-read 0.01 :cache-write 0}
     :context-window 32768
     :max-tokens 32000}
-   "zai-glm-5-2"
-   {:id "zai-glm-5-2"
-    :name "GLM-5.2"
-    :provider :mistral
-    :api :mistral-conversations
-    :base-url "https://api.mistral.ai"
-    :reasoning true
-    :input [:text]
-    :cost {:input 1.4 :output 4.4 :cache-read 0.14 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 131072}
    "zai-glm-5-3"
    {:id "zai-glm-5-3"
     :name "GLM-5.3"
