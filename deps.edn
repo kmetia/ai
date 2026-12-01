@@ -4,10 +4,14 @@
  :deps {kmet/host {:git/url "https://github.com/kmetia/host.git"
                     :git/sha "760dd3ad1ed29b6eaec6a9e42cce4fd635d43bf1"}
         kmet/net {:git/url "https://github.com/kmetia/net.git"
-                   :git/sha "65fb857fd85030ddea59be4f685978d9a661ed43"}
+                   :git/sha "e934dcb57dbc0ed5fe11234b1aaaf838f12733bc"}
         babashka/fs {:mvn/version "0.5.34"}
         babashka/process {:mvn/version "0.6.25"}
-        metosin/malli {:mvn/version "0.20.3"}}
+        metosin/malli {:mvn/version "0.20.3"}
+        ;; The Jolt java.time shim (the AWS signer and catalog timestamps);
+        ;; inert on bb/JVM. The crypto shim arrives through net's http-client.
+        io.github.jolt-lang/time {:git/url "https://github.com/jolt-lang/time.git"
+                                  :git/sha "ec750bbe1f02050389258292bcc35b95b9eca756"}}
  :aliases
  {:test {:extra-paths ["test"]
          :override-deps {kmet/host {:local/root "../host"}
