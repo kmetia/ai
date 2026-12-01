@@ -25,6 +25,7 @@
                           kmet.ai.test-model-data
                           kmet.ai.test-models
                           kmet.ai.test-provider-composer
+                          kmet.ai.test-seam-requires
                           kmet.ai.test-self-contained
                           kmet.ai.test-sse
                           kmet.ai.test-tool-changes
