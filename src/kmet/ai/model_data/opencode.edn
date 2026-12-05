@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-01T13:20:38Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :opencode
             :name "OpenCode (Zen)"
             :env-vars ["OPENCODE_API_KEY"]
@@ -347,29 +347,7 @@
     :context-window 1048576
     :max-tokens 65536}}
   :openai-completions
-  {"beam-free"
-   {:id "beam-free"
-    :name "Beam Free"
-    :provider :opencode
-    :api :openai-completions
-    :base-url "https://opencode.ai/zen/v1"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max "max"
-                         :medium "medium"
-                         :minimal nil
-                         :off nil
-                         :xhigh "xhigh"}
-    :input [:text]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 131072
-    :compat {:supports-store false
-             :supports-developer-role false
-             :max-tokens-field :max-tokens
-             :supports-strict-mode true}}
-   "big-pickle"
+  {"big-pickle"
    {:id "big-pickle"
     :name "Big Pickle"
     :provider :opencode
@@ -1514,4 +1492,42 @@
     :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
+    :compat {:session-affinity-format :openai-nosession}}
+   "subq-savant-1.4-free"
+   {:id "subq-savant-1.4-free"
+    :name "SubQ Savant 1.4 Free"
+    :provider :opencode
+    :api :openai-responses
+    :base-url "https://opencode.ai/zen/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 4194304
+    :max-tokens 4194304
+    :compat {:session-affinity-format :openai-nosession}}
+   "tinsel-alpha-free"
+   {:id "tinsel-alpha-free"
+    :name "Tinsel Alpha Free"
+    :provider :opencode
+    :api :openai-responses
+    :base-url "https://opencode.ai/zen/v1"
+    :reasoning true
+    :thinking-level-map {:high nil
+                         :low nil
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 524288
     :compat {:session-affinity-format :openai-nosession}}}}}

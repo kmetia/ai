@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-23T11:33:59Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :zai
             :name "Z.AI"
             :env-vars ["ZAI_API_KEY"]
@@ -15,7 +15,7 @@
     :reasoning true
     :input [:text]
     :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 204800
+    :context-window 202752
     :max-tokens 131072
     :compat {:supports-store false
              :supports-developer-role false
@@ -33,7 +33,7 @@
     :reasoning true
     :input [:text]
     :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 200000
+    :context-window 202752
     :max-tokens 131072
     :compat {:supports-store false
              :supports-developer-role false

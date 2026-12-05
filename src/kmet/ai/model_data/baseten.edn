@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-01T13:20:38Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :baseten
             :name "Baseten"
             :env-vars ["BASETEN_API_KEY"]
@@ -21,7 +21,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 1.32 :output 3.96 :cache-read 0.132 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-store false
@@ -121,7 +121,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 3 :output 15 :cache-read 0.3 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-store false
@@ -146,7 +146,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 2 :output 10 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-store false
@@ -171,7 +171,7 @@
                          :off "off"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 0.2 :output 0.5 :cache-read 0.04 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat
@@ -183,6 +183,31 @@
      :supports-long-cache-retention false
      :supports-strict-mode true
      :chat-template-args {:enable_thinking {:var "thinking.enabled"}}}}
+   "openai/gpt-oss-120b"
+   {:id "openai/gpt-oss-120b"
+    :name "OpenAI GPT 120B"
+    :provider :baseten
+    :api :openai-completions
+    :base-url "https://inference.baseten.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text]
+    :cost {:input 0.1 :output 0.5 :cache-read 0.1 :cache-write 0}
+    :context-window 128072
+    :max-tokens 128072
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort true
+             :thinking-format :openai
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode true}}
    "reflection/Beam-1.0"
    {:id "reflection/Beam-1.0"
     :name "Beam"
@@ -198,7 +223,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 0.4 :output 1.2 :cache-read 0.04 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-store false
@@ -223,7 +248,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 1.4 :output 4.4 :cache-read 0.14 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat
@@ -250,7 +275,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 1.4 :output 4.4 :cache-read 0.14 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-store false
@@ -300,9 +325,34 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort true
+             :thinking-format :openai
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode true}}
+   "zai-org/GLM-5.4"
+   {:id "zai-org/GLM-5.4"
+    :name "GLM 5.4"
+    :provider :baseten
+    :api :openai-completions
+    :base-url "https://inference.baseten.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 1.4 :output 4.4 :cache-read 0.18 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
     :compat {:supports-store false
              :supports-developer-role false
              :supports-reasoning-effort true

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-01T13:20:38Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :google-vertex
             :name "Google Vertex AI"
             :env-vars ["GOOGLE_CLOUD_API_KEY"]
@@ -150,7 +150,7 @@
     :base-url "https://{location}-aiplatform.googleapis.com"
     :reasoning true
     :input [:text :image]
-    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 0}
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
    "gemini-4-carbon"
@@ -161,7 +161,7 @@
     :base-url "https://{location}-aiplatform.googleapis.com"
     :reasoning true
     :input [:text :image]
-    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 0}
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
    "gemini-4-hydrogen"

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :github-copilot
             :name "GitHub Copilot"
             :env-vars ["COPILOT_GITHUB_TOKEN"]
@@ -218,7 +218,7 @@
     :base-url "https://api.individual.githubcopilot.com"
     :reasoning true
     :input [:text :image]
-    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 0}
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :headers {"Copilot-Integration-Id" "vscode-chat"
@@ -237,7 +237,7 @@
     :base-url "https://api.individual.githubcopilot.com"
     :reasoning true
     :input [:text :image]
-    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 0}
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :headers {"Copilot-Integration-Id" "vscode-chat"

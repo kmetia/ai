@@ -1,12 +1,31 @@
 {:schema-version 1
- :generated-at "2026-12-01T13:20:38Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :huggingface
             :name "Hugging Face"
             :env-vars ["HF_TOKEN"]
             :default-model "moonshotai/Kimi-K2.6"}
  :models
  {:openai-completions
-  {"CohereLabs/command-a-plus-05-2026-bf16"
+  {"Amazon-FMR/Ergo"
+   {:id "Amazon-FMR/Ergo"
+    :name "Ergo 1.0"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text]
+    :cost {:input 0.8 :output 2.5 :cache-read 0.03 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 131072
+    :compat {:supports-developer-role false :supports-strict-mode true}}
+   "CohereLabs/command-a-plus-05-2026-bf16"
    {:id "CohereLabs/command-a-plus-05-2026-bf16"
     :name "Command A Plus"
     :provider :huggingface
@@ -14,7 +33,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.3 :output 1.5 :cache-read 0 :cache-write 0}
+    :cost {:input 0.3 :output 1.5 :cache-read 0.15 :cache-write 0}
     :context-window 192000
     :max-tokens 64000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -26,7 +45,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.05 :output 0.7 :cache-read 0 :cache-write 0}
+    :cost {:input 0.05 :output 0.7 :cache-read 0.025 :cache-write 0}
     :context-window 128000
     :max-tokens 128000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -38,7 +57,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.3 :output 1.2 :cache-read 0 :cache-write 0}
+    :cost {:input 0.3 :output 1.2 :cache-read 0.06 :cache-write 0}
     :context-window 65536
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -62,9 +81,9 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.23 :output 0.96 :cache-read 0 :cache-write 0}
+    :cost {:input 0.23 :output 0.96 :cache-read 0.05 :cache-write 0}
     :context-window 1048576
-    :max-tokens 512000
+    :max-tokens 524288
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "MiniMaxAI/MiniMax-M3.1-Flash"
    {:id "MiniMaxAI/MiniMax-M3.1-Flash"
@@ -81,9 +100,9 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.075 :output 0.3 :cache-read 0 :cache-write 0}
+    :cost {:input 0.135 :output 0.54 :cache-read 0.0135 :cache-write 0}
     :context-window 1048576
-    :max-tokens 512000
+    :max-tokens 524288
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "Qwen/Qwen2.5-72B-Instruct"
    {:id "Qwen/Qwen2.5-72B-Instruct"
@@ -117,7 +136,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.8 :output 1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.8 :output 1 :cache-read 0.4 :cache-write 0}
     :context-window 128000
     :max-tokens 8192
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -129,7 +148,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.17 :output 0.34 :cache-read 0 :cache-write 0}
+    :cost {:input 0.12 :output 0.24 :cache-read 0 :cache-write 0}
     :context-window 40960
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -165,7 +184,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.1 :output 0.3 :cache-read 0 :cache-write 0}
+    :cost {:input 0.1 :output 0.3 :cache-read 0.1 :cache-write 0}
     :context-window 262144
     :max-tokens 16384
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -201,7 +220,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.3 :output 1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.3 :output 1 :cache-read 0.1 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -213,7 +232,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.12 :output 0.8 :cache-read 0 :cache-write 0}
+    :cost {:input 0.12 :output 0.8 :cache-read 0.07 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -237,7 +256,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.2 :output 0.88 :cache-read 0 :cache-write 0}
+    :cost {:input 0.2 :output 0.88 :cache-read 0.11 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -261,7 +280,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.25 :output 0.75 :cache-read 0 :cache-write 0}
+    :cost {:input 0.25 :output 0.75 :cache-read 0.12 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -285,7 +304,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.14 :output 1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.14 :output 1 :cache-read 0.05 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -304,7 +323,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.45 :output 3 :cache-read 0 :cache-write 0}
+    :cost {:input 0.45 :output 3 :cache-read 0.22 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -316,7 +335,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.085 :output 0.125 :cache-read 0 :cache-write 0}
+    :cost {:input 0.082 :output 0.12 :cache-read 0.074 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -340,7 +359,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.116 :output 0.867 :cache-read 0 :cache-write 0}
+    :cost {:input 0.101 :output 0.755 :cache-read 0.091 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -359,7 +378,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 2 :output 6 :cache-read 0 :cache-write 0}
+    :cost {:input 2 :output 6 :cache-read 0.25 :cache-write 0}
     :context-window 1000000
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -375,12 +394,50 @@
                          :max nil
                          :medium "medium"
                          :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0.04 :output 1.35 :cache-read 0.018 :cache-write 0}
+    :context-window 1000000
+    :max-tokens 131072
+    :compat {:supports-developer-role false :supports-strict-mode true}}
+   "Qwen/Qwen3.8-Flash-Next"
+   {:id "Qwen/Qwen3.8-Flash-Next"
+    :name "Qwen3.8 Flash Next"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high nil
+                         :low "low"
+                         :max nil
+                         :medium "medium"
+                         :minimal nil
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.04 :output 1.35 :cache-read 0 :cache-write 0}
-    :context-window 1000000
+    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
+    :context-window 262144
     :max-tokens 131072
+    :compat {:supports-developer-role false :supports-strict-mode true}}
+   "Qwen/Qwen4-35B-A3B"
+   {:id "Qwen/Qwen4-35B-A3B"
+    :name "Qwen4 35B-A3B"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max nil
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0.04 :output 0.3 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "RadixArk/DaisyRose-27B"
    {:id "RadixArk/DaisyRose-27B"
@@ -394,10 +451,10 @@
                          :max nil
                          :medium "medium"
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.15 :output 1.875 :cache-read 0 :cache-write 0}
+    :cost {:input 0.15 :output 1.875 :cache-read 0.0375 :cache-write 0}
     :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -413,6 +470,25 @@
     :context-window 16384
     :max-tokens 14745
     :compat {:supports-developer-role false :supports-strict-mode true}}
+   "XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+   {:id "XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+    :name "MiMo-V2.6-Flash-MOPD"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max nil
+                         :medium "medium"
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text]
+    :cost {:input 0.25 :output 0.5 :cache-read 0.025 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 131072
+    :compat {:supports-developer-role false :supports-strict-mode true}}
    "XiaomiMiMo/MiMo-V2.6-Flash-RL"
    {:id "XiaomiMiMo/MiMo-V2.6-Flash-RL"
     :name "MiMo-V2.6-Flash"
@@ -427,8 +503,8 @@
                          :minimal nil
                          :off "none"
                          :xhigh "xhigh"}
-    :input [:text]
-    :cost {:input 0.14 :output 0.28 :cache-read 0 :cache-write 0}
+    :input [:text :image]
+    :cost {:input 0.14 :output 0.28 :cache-read 0.0028 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -446,8 +522,8 @@
                          :minimal nil
                          :off "none"
                          :xhigh "xhigh"}
-    :input [:text]
-    :cost {:input 0.387 :output 0.783 :cache-read 0 :cache-write 0}
+    :input [:text :image]
+    :cost {:input 0.387 :output 0.783 :cache-read 0.00324 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -459,7 +535,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.5 :output 2.15 :cache-read 0 :cache-write 0}
+    :cost {:input 0.5 :output 2.15 :cache-read 0.35 :cache-write 0}
     :context-window 163840
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -475,18 +551,6 @@
     :context-window 163840
     :max-tokens 8192
     :compat {:supports-developer-role false :supports-strict-mode true}}
-   "deepseek-ai/DeepSeek-V3-0324"
-   {:id "deepseek-ai/DeepSeek-V3-0324"
-    :name "DeepSeek V3 0324"
-    :provider :huggingface
-    :api :openai-completions
-    :base-url "https://router.huggingface.co/v1"
-    :reasoning false
-    :input [:text]
-    :cost {:input 1 :output 2.625 :cache-read 0 :cache-write 0}
-    :context-window 131072
-    :max-tokens 131072
-    :compat {:supports-developer-role false :supports-strict-mode true}}
    "deepseek-ai/DeepSeek-V3.1"
    {:id "deepseek-ai/DeepSeek-V3.1"
     :name "DeepSeek-V3.1"
@@ -495,7 +559,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.25 :output 0.95 :cache-read 0 :cache-write 0}
+    :cost {:input 0.25 :output 0.95 :cache-read 0.13 :cache-write 0}
     :context-window 163840
     :max-tokens 8192
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -507,7 +571,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.26 :output 0.38 :cache-read 0 :cache-write 0}
+    :cost {:input 0.26 :output 0.38 :cache-read 0.13 :cache-write 0}
     :context-window 163840
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -518,8 +582,15 @@
     :api :openai-completions
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
+    :thinking-level-map {:high "high"
+                         :low nil
+                         :max nil
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.09 :output 0.18 :cache-read 0 :cache-write 0}
+    :cost {:input 0.09 :output 0.18 :cache-read 0.018 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -531,14 +602,14 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :thinking-level-map {:high "high"
-                         :low nil
+                         :low "low"
                          :max "max"
                          :medium nil
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.07 :output 0.14 :cache-read 0 :cache-write 0}
+    :cost {:input 0.07 :output 0.14 :cache-read 0.014 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -554,10 +625,10 @@
                          :max "max"
                          :medium nil
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.2156 :output 0.6468 :cache-read 0 :cache-write 0}
+    :cost {:input 0.2156 :output 0.6468 :cache-read 0.00686 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -573,10 +644,10 @@
                          :max nil
                          :medium nil
                          :minimal nil
-                         :off nil
-                         :xhigh nil}
+                         :off "none"
+                         :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.888188 :output 1.5082 :cache-read 0 :cache-write 0}
+    :cost {:input 0.89 :output 1.5069 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 393216
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -592,10 +663,10 @@
                          :max "max"
                          :medium nil
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh nil}
     :input [:text]
-    :cost {:input 1.3 :output 2.6 :cache-read 0 :cache-write 0}
+    :cost {:input 1.3 :output 2.6 :cache-read 0.1 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -612,9 +683,9 @@
                          :medium nil
                          :minimal nil
                          :off "none"
-                         :xhigh "xhigh"}
+                         :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.14 :output 0.42 :cache-read 0 :cache-write 0}
+    :cost {:input 0.0503 :output 0.48 :cache-read 0.018 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -630,10 +701,10 @@
                          :max "max"
                          :medium nil
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.02 :output 0.2 :cache-read 0 :cache-write 0}
+    :cost {:input 0.051 :output 0.25 :cache-read 0.0021 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -669,7 +740,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.04 :output 0.05 :cache-read 0 :cache-write 0}
+    :cost {:input 0.04 :output 0.05 :cache-read 0.02 :cache-write 0}
     :context-window 131072
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -686,7 +757,7 @@
                          :minimal "MINIMAL"
                          :off nil}
     :input [:text :image]
-    :cost {:input 0.07 :output 0.24 :cache-read 0 :cache-write 0}
+    :cost {:input 0.0675 :output 0.225 :cache-read 0.0375 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -703,7 +774,7 @@
                          :minimal "MINIMAL"
                          :off nil}
     :input [:text :image]
-    :cost {:input 0.34 :output 0.1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.34 :output 0.1 :cache-read 0.1 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -722,7 +793,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.06 :output 0.15 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.15 :cache-read 0.015 :cache-write 0}
     :context-window 131072
     :max-tokens 117964
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -734,7 +805,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.06 :output 0.18 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.18 :cache-read 0.012 :cache-write 0}
     :context-window 131072
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -746,7 +817,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.06 :output 0.18 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.18 :cache-read 0.012 :cache-write 0}
     :context-window 131072
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -758,7 +829,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.06 :output 0.18 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.18 :cache-read 0.012 :cache-write 0}
     :context-window 131072
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -818,7 +889,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.35 :output 1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.35 :output 1 :cache-read 0.17 :cache-write 0}
     :context-window 524288
     :max-tokens 16384
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -849,7 +920,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.3 :output 1.2 :cache-read 0 :cache-write 0}
+    :cost {:input 0.3 :output 1.2 :cache-read 0.04 :cache-write 0}
     :context-window 131072
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -868,7 +939,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 1.25 :output 4.25 :cache-read 0 :cache-write 0}
+    :cost {:input 1.25 :output 4.25 :cache-read 0.15 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -887,7 +958,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.7 :output 2.1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.7 :output 2.1 :cache-read 0.07 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -911,7 +982,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.57 :output 2.4 :cache-read 0 :cache-write 0}
+    :cost {:input 0.57 :output 2.4 :cache-read 0.114 :cache-write 0}
     :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -923,7 +994,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.6 :output 3 :cache-read 0 :cache-write 0}
+    :cost {:input 0.6 :output 3 :cache-read 0.12 :cache-write 0}
     :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -942,7 +1013,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.276 :output 9.6 :cache-read 0 :cache-write 0}
+    :cost {:input 0.276 :output 9.6 :cache-read 0.13 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -961,7 +1032,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 1.24 :output 6.2 :cache-read 0 :cache-write 0}
+    :cost {:input 1.34 :output 6.7 :cache-read 0.134 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -973,7 +1044,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.06 :output 0.24 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.24 :cache-read 0.012 :cache-write 0}
     :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1011,7 +1082,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.5 :output 2.15 :cache-read 0 :cache-write 0}
+    :cost {:input 0.5 :output 2.15 :cache-read 0.1 :cache-write 0}
     :context-window 262144
     :max-tokens 128000
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1023,8 +1094,8 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.05 :output 0.16 :cache-read 0 :cache-write 0}
-    :context-window 1048576
+    :cost {:input 0.06 :output 0.16 :cache-read 0.03 :cache-write 0}
+    :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
@@ -1035,7 +1106,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.1 :output 0.4 :cache-read 0 :cache-write 0}
+    :cost {:input 0.1 :output 0.4 :cache-read 0.08 :cache-write 0}
     :context-window 1048576
     :max-tokens 8192
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1054,7 +1125,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.03 :output 0.15 :cache-read 0 :cache-write 0}
+    :cost {:input 0.03 :output 0.15 :cache-read 0.015 :cache-write 0}
     :context-window 131072
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1073,7 +1144,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.018 :output 0.09 :cache-read 0 :cache-write 0}
+    :cost {:input 0.018 :output 0.09 :cache-read 0.009 :cache-write 0}
     :context-window 131072
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1111,7 +1182,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.25 :output 1 :cache-read 0 :cache-write 0}
+    :cost {:input 0.25 :output 1 :cache-read 0.05 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1130,7 +1201,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.834 :output 2.501 :cache-read 0 :cache-write 0}
+    :cost {:input 0.834 :output 2.501 :cache-read 0.042 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1149,7 +1220,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.05 :output 0.2 :cache-read 0 :cache-write 0}
+    :cost {:input 0.05 :output 0.2 :cache-read 0.003 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1162,13 +1233,13 @@
     :reasoning true
     :thinking-level-map {:high "high"
                          :low "low"
-                         :max nil
+                         :max "max"
                          :medium "medium"
-                         :minimal nil
-                         :off nil
+                         :minimal "minimal"
+                         :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 1 :output 4.05 :cache-read 0 :cache-write 0}
+    :cost {:input 1 :output 4.05 :cache-read 0.17 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1187,7 +1258,7 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.06 :output 0.24 :cache-read 0 :cache-write 0}
+    :cost {:input 0.06 :output 0.24 :cache-read 0.012 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1203,10 +1274,10 @@
                          :max "max"
                          :medium "medium"
                          :minimal "minimal"
-                         :off "none"
+                         :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.15 :output 0.5 :cache-read 0 :cache-write 0}
+    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1217,8 +1288,15 @@
     :api :openai-completions
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off "none"
+                         :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.45 :output 1.2 :cache-read 0 :cache-write 0}
+    :cost {:input 0.45 :output 1.2 :cache-read 0.1 :cache-write 0}
     :context-window 524288
     :max-tokens 524288
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1230,7 +1308,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.43 :output 1.75 :cache-read 0 :cache-write 0}
+    :cost {:input 0.43 :output 1.75 :cache-read 0.08 :cache-write 0}
     :context-window 202752
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1242,7 +1320,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.4 :output 1.75 :cache-read 0 :cache-write 0}
+    :cost {:input 0.4 :output 1.75 :cache-read 0.08 :cache-write 0}
     :context-window 202752
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1277,8 +1355,15 @@
     :api :openai-completions
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
+    :thinking-level-map {:high "high"
+                         :low nil
+                         :max nil
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.5625 :output 1.8 :cache-read 0 :cache-write 0}
+    :cost {:input 0.5625 :output 1.8 :cache-read 0.105 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1316,7 +1401,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.0356 :output 0.0815 :cache-read 0 :cache-write 0}
+    :cost {:input 0.0356 :output 0.0815 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}}}}

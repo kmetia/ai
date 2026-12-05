@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :azure-openai-responses
             :name "Azure OpenAI"
             :env-vars ["AZURE_OPENAI_API_KEY"]
@@ -429,40 +429,4 @@
     :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 2.5}
     :context-window 1050000
     :max-tokens 128000
-    :compat {:supports-openai-grammar-tools true}}
-   "gpt-daybreak-blue-latest"
-   {:id "gpt-daybreak-blue-latest"
-    :name "Daybreak Blue"
-    :provider :azure-openai-responses
-    :api :azure-openai-responses
-    :base-url ""
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max "max"
-                         :medium "medium"
-                         :minimal nil
-                         :off "none"
-                         :xhigh "xhigh"}
-    :input [:text :image]
-    :cost {:input 4 :output 20 :cache-read 0.4 :cache-write 5}
-    :context-window 1050000
-    :max-tokens 128000}
-   "gpt-daybreak-red-latest"
-   {:id "gpt-daybreak-red-latest"
-    :name "Daybreak Red"
-    :provider :azure-openai-responses
-    :api :azure-openai-responses
-    :base-url ""
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max "max"
-                         :medium "medium"
-                         :minimal nil
-                         :off "none"
-                         :xhigh "xhigh"}
-    :input [:text :image]
-    :cost {:input 12.5 :output 75 :cache-read 1.25 :cache-write 15.625}
-    :context-window 400000
-    :max-tokens 128000}}}}
+    :compat {:supports-openai-grammar-tools true}}}}}

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-01T13:20:38Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :fireworks
             :name "Fireworks AI"
             :env-vars ["FIREWORKS_API_KEY"]
@@ -151,7 +151,7 @@
     :input [:text :image]
     :cost {:input 0.15 :output 0.6 :cache-read 0.015 :cache-write 0}
     :context-window 1048576
-    :max-tokens 512000
+    :max-tokens 524288
     :compat {:supports-long-cache-retention false
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
@@ -396,6 +396,21 @@
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
              :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/glm-5p3-flash-us"
+   {:id "accounts/fireworks/routers/glm-5p3-flash-us"
+    :name "GLM 5.3 Flash (US)"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.225 :output 0.75 :cache-read 0.045 :cache-write 0}
+    :context-window 1048573
+    :max-tokens 131072
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
    "accounts/fireworks/routers/glm-5p3-flex"
    {:id "accounts/fireworks/routers/glm-5p3-flex"
     :name "GLM 5.3 Flex"
@@ -619,6 +634,34 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 4.5 :output 22.5 :cache-read 0.45 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 1048576
+    :compat {:supports-store false
+             :supports-developer-role false
+             :requires-reasoning-content-on-assistant-messages true
+             :thinking-format :openai
+             :supports-long-cache-retention false
+             :supports-strict-mode true
+             :supports-mid-convo-system-messages true
+             :supports-mid-convo-tool-additions true
+             :deferred-tools-mode :kimi
+             :send-session-affinity-headers true}}
+   "accounts/fireworks/routers/kimi-k3-spot"
+   {:id "accounts/fireworks/routers/kimi-k3-spot"
+    :name "Kimi K3 Spot"
+    :provider :fireworks
+    :api :openai-completions
+    :base-url "https://api.fireworks.ai/inference/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 2.1 :output 10.5 :cache-read 0.21 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-store false

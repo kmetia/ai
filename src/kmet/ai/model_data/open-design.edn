@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-30T20:29:02Z"
+ :generated-at "2026-12-05T19:21:47Z"
  :provider {:id :open-design
             :name "OpenDesign Cloud"
             :env-vars ["OPEN_DESIGN_API_KEY"]
@@ -139,7 +139,7 @@
                          :max "max"
                          :medium nil
                          :minimal nil
-                         :off nil
+                         :off "none"
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 0.44 :output 1.32 :cache-read 0.014 :cache-write 0}
