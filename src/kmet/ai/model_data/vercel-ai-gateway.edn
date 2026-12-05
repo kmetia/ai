@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-07T22:25:31Z"
  :provider {:id :vercel-ai-gateway
             :name "Vercel AI Gateway"
             :env-vars ["AI_GATEWAY_API_KEY"]
@@ -190,7 +190,7 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.06 :output 1.96 :cache-read 0.059 :cache-write 0}
+    :cost {:input 0.5 :output 3 :cache-read 0.1 :cache-write 0}
     :context-window 262144
     :max-tokens 262144}
    "alibaba/qwen3.8-flash"
@@ -3225,7 +3225,7 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.1 :output 0.5 :cache-read 0.01 :cache-write 0}
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
     :context-window 4194304
     :max-tokens 4194304}
    "tencent/hy3"

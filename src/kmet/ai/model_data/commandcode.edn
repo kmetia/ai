@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-07T22:25:31Z"
  :provider {:id :commandcode
             :name "Command Code"
             :env-vars ["CMD_API_KEY"]
@@ -1186,7 +1186,7 @@
     :base-url "https://api.commandcode.ai/provider/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.1 :output 0.5 :cache-read 0.01 :cache-write 0}
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
     :context-window 4194304
     :max-tokens 32768}
    "tencent/hy3-paid"

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-07T22:25:31Z"
  :provider {:id :opencode-go
             :name "OpenCode Go"
             :env-vars ["OPENCODE_API_KEY"]
@@ -233,28 +233,6 @@
              :supports-developer-role false
              :max-tokens-field :max-tokens
              :supports-strict-mode true}}
-   "hy3"
-   {:id "hy3"
-    :name "Hy3"
-    :provider :opencode-go
-    :api :openai-completions
-    :base-url "https://opencode.ai/zen/go/v1"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium nil
-                         :minimal nil
-                         :off "none"
-                         :xhigh nil}
-    :input [:text]
-    :cost {:input 0.14 :output 0.58 :cache-read 0.035 :cache-write 0}
-    :context-window 256000
-    :max-tokens 128000
-    :compat {:supports-store false
-             :supports-developer-role false
-             :max-tokens-field :max-tokens
-             :supports-strict-mode true}}
    "hy4"
    {:id "hy4"
     :name "Hy4"
@@ -293,28 +271,6 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 0.07 :output 0.281 :cache-read 0.003 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 65536
-    :compat {:supports-store false
-             :supports-developer-role false
-             :max-tokens-field :max-tokens
-             :supports-strict-mode true}}
-   "hy4-preview"
-   {:id "hy4-preview"
-    :name "Hy4 preview"
-    :provider :opencode-go
-    :api :openai-completions
-    :base-url "https://opencode.ai/zen/go/v1"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low nil
-                         :max nil
-                         :medium nil
-                         :minimal nil
-                         :off "none"
-                         :xhigh nil}
-    :input [:text]
-    :cost {:input 0.834 :output 2.501 :cache-read 0.042 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536
     :compat {:supports-store false
@@ -595,4 +551,23 @@
     :cost {:input 0.1 :output 0.2 :cache-read 0.002 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
+    :compat {:session-affinity-format :openai-nosession}}
+   "subq-savant-1.4-free"
+   {:id "subq-savant-1.4-free"
+    :name "SubQ Savant 1.4 Free"
+    :provider :opencode-go
+    :api :openai-responses
+    :base-url "https://opencode.ai/zen/go/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 4194304
+    :max-tokens 4194304
     :compat {:session-affinity-format :openai-nosession}}}}}
