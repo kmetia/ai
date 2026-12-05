@@ -675,30 +675,27 @@
             (str cid " -> " rp " " rid
                  " must resolve against the committed catalogs")))))
 
-(t/deftest test-commandcode-beam-ref-follows-opencode-rename
+(t/deftest test-commandcode-beam-refs-retired-with-opencode-canonical
   "Cat Jam was the stealth codename for reflection's Beam 1.0: OpenCode
-   deprecated the cat-jam-free id in favour of beam-free (same limits and
-   models.dev effort map), so the ref follows the rename instead of warning
-   on every generation run. The CommandCode endpoint retired the beam id in
-   the 2026-11-12 model bump, and process-commandcode ships what the endpoint
-   lists — so the refs and the canonical are what stay checkable.
-
-   The ref and the override stay in the generator so a reappearance transfers
-   both capabilities again."
+   deprecated cat-jam-free in favour of beam-free, so the refs followed the
+   rename. OpenCode retired beam-free in the 2026-12 bump and the CommandCode
+   endpoint no longer lists the stealth ids, so the dead refs are removed — a
+   dormant ref must not outlive its target. The endpoint-bound override stays
+   pinned for a reappearance."
   (let [refs @#'mg/commandcode-canonical-refs
         overrides @#'mg/commandcode-overrides
-        catalogs (#'mg/read-catalogs mg/data-dir)
-        canonical (get-in catalogs [:opencode :openai-completions "beam-free"])
-        cid "reflection/beam:free"]
-    (t/is (= [:opencode "beam-free"] (get refs "stealth/cat-jam:free"))
-          "the retired cat-jam-free ref must follow the rename")
-    (t/is (= [:opencode "beam-free"] (get refs "reflection/beam:free"))
-          "the unveiled beam id resolves against the same canonical")
-    (t/is (some? canonical) "the canonical beam-free entry must exist")
-    (t/is (= {:requires-reasoning-content-on-assistant-messages true
-              :reasoning-content-fill " "}
-             (:compat (get overrides cid)))
-          "the endpoint-bound fill stays pinned for a reappearance")))
+        catalogs (#'mg/read-catalogs mg/data-dir)]
+    (t/is (nil? (get refs "stealth/cat-jam:free"))
+          "the retired cat-jam-free ref is gone")
+    (t/is (nil? (get refs "reflection/beam:free"))
+          "the beam ref is gone with its canonical")
+    (t/is (nil? (get-in catalogs [:opencode :openai-completions "beam-free"]))
+          "OpenCode no longer lists beam-free")
+    (doseq [cid ["stealth/cat-jam:free" "reflection/beam:free"]]
+      (t/is (= {:requires-reasoning-content-on-assistant-messages true
+                :reasoning-content-fill " "}
+               (:compat (get overrides cid)))
+            "the endpoint-bound fill stays pinned for a reappearance"))))
 
 (t/deftest test-commandcode-qwen36-max-preview-override
   "OpenRouter retired qwen/qwen3.6-max-preview in the 2026-10-12 model bump

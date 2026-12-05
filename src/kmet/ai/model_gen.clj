@@ -2338,11 +2338,9 @@
    "Qwen/Qwen3.7-Plus"                 [:qwen-token-plan "qwen3.7-plus"]
    "Qwen/Qwen3.8-27B"                  [:openrouter "qwen/qwen3.8-27b"]
    "Qwen/Qwen3.8-Max"                  [:qwen-token-plan "qwen3.8-max"]
-   ;; Cat Jam was the stealth codename for reflection's Beam 1.0: OpenCode
-   ;; deprecated cat-jam-free in favour of beam-free (same limits and effort
-   ;; map), so the legacy alias and the newly listed beam id both clamp there.
-   "reflection/beam:free"              [:opencode "beam-free"]
-   "stealth/cat-jam:free"              [:opencode "beam-free"]
+   ;; OpenCode retired its Beam listing (beam-free) in the 2026-12 bump, so
+   ;; the stealth Beam ids have no canonical home; their endpoint-bound compat
+   ;; stays in commandcode-overrides.
    "sakana/fugu-ultra"                 [:openrouter "sakana/fugu-ultra"]
    "stepfun/Step-3.7-Flash"            [:openrouter "stepfun/step-3.7-flash"]
    "thinkingmachines/inkling"          [:openrouter "thinkingmachines/inkling"]
