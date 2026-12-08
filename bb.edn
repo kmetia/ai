@@ -1,7 +1,7 @@
 {:paths ["src" "test"]
  :deps {kmet/host {:local/root "../host"}
         kmet/net {:local/root "../net"}
-        metosin/malli {:mvn/version "0.20.3"}}
+        metosin/malli {:mvn/version "0.20.4"}}
  :tasks
  {test {:doc "Run the ai suite"
         :task (let [run-tests (requiring-resolve 'clojure.test/run-tests)

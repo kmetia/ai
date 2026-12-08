@@ -2,16 +2,16 @@
  ;; The provider/auth library. Host and net are pinned; the :test alias uses
  ;; the sibling checkouts while developing.
  :deps {kmet/host {:git/url "https://github.com/kmetia/host.git"
-                    :git/sha "760dd3ad1ed29b6eaec6a9e42cce4fd635d43bf1"}
+                   :git/sha "4a2ac9b1ec8136d5cca26a1c4496e20a5000ccbe"}
         kmet/net {:git/url "https://github.com/kmetia/net.git"
-                   :git/sha "e934dcb57dbc0ed5fe11234b1aaaf838f12733bc"}
+                  :git/sha "226bb4ff500cad0621cfb10c5e0c584756185535"}
         babashka/fs {:mvn/version "0.5.34"}
-        babashka/process {:mvn/version "0.6.25"}
-        metosin/malli {:mvn/version "0.20.3"}
+        babashka/process {:mvn/version "0.6.26"}
+        metosin/malli {:mvn/version "0.20.4"}
         ;; The Jolt java.time shim (the AWS signer and catalog timestamps);
         ;; inert on bb/JVM. The crypto shim arrives through net's http-client.
         io.github.jolt-lang/time {:git/url "https://github.com/jolt-lang/time.git"
-                                  :git/sha "ec750bbe1f02050389258292bcc35b95b9eca756"}}
+                                  :git/sha "e8940a9dd19391fedc85149f74f91d6850940ada"}}
  :aliases
  {:test {:extra-paths ["test"]
          :override-deps {kmet/host {:local/root "../host"}
