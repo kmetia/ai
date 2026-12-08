@@ -95,8 +95,7 @@
                      anthropic-messages, openai-responses, mistral and
                      bedrock
      :max-tokens  — per-call output token cap; overrides the model's
-                     configured :max-tokens for this request (pi caps the
-                     compaction summary output at 0.8 * reserveTokens)
+                     configured :max-tokens for this request
      :on-text     — (fn [text-delta])
      :on-tool-call — (fn [{:keys [id name arguments]}])
      :on-done     — (fn [stop-reason])
@@ -153,9 +152,8 @@
             m (if (and m (:base-url auth) (nil? (:base-url opts)))
                 (assoc m :base-url (:base-url auth))
                 m)
-            ;; per-call max-tokens override (pi: compaction caps the
-            ;; summarization output at 0.8 * reserveTokens) — applied to the
-            ;; model record so every API builder picks it up
+            ;; per-call max-tokens override — applied to the model record
+            ;; so every API builder picks it up
             m (if-let [mt (:max-tokens opts)]
                 (assoc m :max-tokens mt)
                 m)]
