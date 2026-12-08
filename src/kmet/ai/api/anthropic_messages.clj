@@ -475,9 +475,11 @@
    last-wins buffer ends with the merged totals — and a stream that dies after
    message_start still leaves the counts it did report."
   [{:keys [model-record on-text on-thinking on-signature on-tool-call on-done
-           on-error on-usage]}]
+           on-error on-usage on-diagnostics]}]
   (let [usage (atom nil)]
     (fn [event]
+      (when (some? (:diagnostics event))
+        (when on-diagnostics (on-diagnostics (:diagnostics event))))
       (when-let [u (:usage event)]
         (let [merged (swap! usage merge-anthropic-usage u)]
           (when (and on-usage (seq merged))

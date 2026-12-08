@@ -1,6 +1,8 @@
 (ns kmet.ai.test-sse
   (:require [clojure.test :as t]
             [clojure.string :as str]
+            [kmet.ai.api.anthropic-messages :as anthropic]
+            [kmet.ai.api.openai-responses :as responses]
             [kmet.ai.api.sse :as sse]
             [kmet.ai.api.shared :as shared]
             [kmet.ai.hash :as hash]
@@ -567,7 +569,7 @@
         (proxy [java.io.Reader] []
           (read
             ([] (throw (java.io.IOException. "Received RST_STREAM: Protocol error")))
-            ([cbuf off len] (throw (java.io.IOException. "Received RST_STREAM: Protocol error")))))
+            ([_cbuf _off _len] (throw (java.io.IOException. "Received RST_STREAM: Protocol error")))))
         f (future
             (sse/process-openai-stream {:body throwing-reader}
                                        (fn [e] (swap! events conj e))
@@ -840,3 +842,106 @@
                                 nil)
     (t/is (= :error (:type (last @events))))
     (t/is (= "Bedrock stream ended without a stop reason" (:message (last @events))))))
+
+(t/deftest test-openai-input-transformations-diagnostics
+  (let [payload (str "{\"response\":{\"status\":\"completed\","
+                     "\"input_transformations\":["
+                     "{\"type\":\"reasoning\",\"id\":\"rs_1\",\"action\":\"removed\",\"reason\":\"prefix_mismatch\"},"
+                     "{\"type\":\"reasoning\",\"id\":\"rs_old\",\"action\":\"removed\",\"reason\":\"turn_boundary\"},"
+                     "{\"type\":\"reasoning\",\"id\":\"rs_kept\",\"action\":\"kept\",\"reason\":\"prefix_mismatch\"},"
+                     "{\"type\":\"message\",\"id\":\"msg_1\",\"action\":\"removed\",\"reason\":\"prefix_mismatch\"}]}}")
+        done (last (sse/parse-responses-event "response.completed" payload
+                                              (responses-state)))
+        diag (first (:diagnostics done))]
+    (t/is (= :done (:type done)))
+    (t/is (= :openai-input-transformations (:type diag)))
+    (t/is (= [{:type "reasoning" :id "rs_1" :action "removed"
+               :reason "prefix_mismatch"}]
+             (get-in diag [:details :transformations]))
+          "non-reasoning, non-removed and turn_boundary entries are dropped")
+    (t/is (integer? (:timestamp diag)))
+    (t/testing "no report → no diagnostics key"
+      (let [done (last (sse/parse-responses-event
+                        "response.completed"
+                        "{\"response\":{\"status\":\"completed\"}}"
+                        (responses-state)))]
+        (t/is (not (contains? done :diagnostics)))))
+    (t/testing "malformed input is ignored"
+      (let [done (last (sse/parse-responses-event
+                        "response.completed"
+                        "{\"response\":{\"status\":\"completed\",\"input_transformations\":\"nope\"}}"
+                        (responses-state)))]
+        (t/is (not (contains? done :diagnostics)))))
+    (t/testing "codex response.done carries the same diagnostic"
+      (let [done (last (sse/parse-responses-event
+                        "response.done"
+                        (str "{\"response\":{\"status\":\"completed\","
+                             "\"input_transformations\":[{\"type\":\"reasoning\","
+                             "\"id\":\"rs_1\",\"action\":\"removed\","
+                             "\"reason\":\"prefix_mismatch\"}]}}")
+                        (responses-state)))]
+        (t/is (= 1 (count (:diagnostics done))))))))
+
+(t/deftest test-anthropic-input-transformations-diagnostics
+  (let [payload (str "{\"message\":{\"usage\":{\"input_tokens\":1},"
+                     "\"input_transformations\":["
+                     "{\"type\":\"thinking_dropped\",\"path\":\"messages.2.content.0\","
+                     "\"reason\":\"prefix_binding_mismatch\"}]}}")
+        evt (sse/parse-anthropic-event "message_start" payload)
+        diag (first (:diagnostics evt))]
+    (t/is (= :usage (:type evt)))
+    (t/is (= {:input_tokens 1} (:usage evt)))
+    (t/is (= :anthropic-input-transformations (:type diag)))
+    (t/is (= [{:type "thinking_dropped"
+               :path "messages.2.content.0"
+               :reason "prefix_binding_mismatch"}]
+             (get-in diag [:details :transformations]))))
+  (t/testing "message_delta carries the final report"
+    (let [evt (sse/parse-anthropic-event
+               "message_delta"
+               (str "{\"delta\":{\"stop_reason\":\"end_turn\"},"
+                    "\"input_transformations\":[{\"type\":\"thinking_dropped\","
+                    "\"path\":\"messages.5.content.0\",\"reason\":\"prefix_binding_mismatch\"}]}"))]
+      (t/is (= :message-delta (:type evt)))
+      (t/is (= 1 (count (:diagnostics evt))))))
+  (t/testing "an empty array clears an earlier report"
+    (t/is (= [] (:diagnostics
+                 (sse/parse-anthropic-event
+                  "message_delta"
+                  "{\"delta\":{},\"input_transformations\":[]}")))))
+  (t/testing "an absent report adds no key"
+    (t/is (not (contains? (sse/parse-anthropic-event "message_delta" "{\"delta\":{}}")
+                          :diagnostics)))))
+
+(t/deftest test-diagnostics-stay-off-the-provider-wire
+  (let [msg {:role :assistant
+             :provider "anthropic"
+             :model "claude"
+             :content [{:type :text :text "hi"}]
+             :diagnostics [{:type :openai-input-transformations
+                            :timestamp 1
+                            :details {:transformations [{:type "reasoning"}]}}]}]
+    (t/is (not (str/includes? (pr-str (anthropic/anthropic-messages [msg]))
+                              "diagnostics"))
+          "the anthropic converter reads known fields only")
+    (t/is (not (str/includes? (pr-str (responses/responses-input {} [msg] [] true))
+                              "diagnostics"))
+          "the responses converter reads known fields only")))
+
+(t/deftest test-input-transformations-forwarded-to-on-diagnostics
+  (let [diag [{:type :openai-input-transformations
+               :timestamp 1
+               :details {:transformations []}}]
+        seen (atom nil)
+        [dispatch _] (shared/responses-events-handler
+                      {:on-diagnostics #(reset! seen %)} {})]
+    (dispatch {:type :done :stop-reason :stop :diagnostics diag})
+    (t/is (= diag @seen) "the responses dispatcher forwards the diagnostic"))
+  (let [diag [{:type :anthropic-input-transformations
+               :timestamp 1
+               :details {:transformations []}}]
+        seen (atom nil)
+        handler (anthropic/anthropic-events-handler
+                 {:on-diagnostics #(reset! seen %)})]
+    (handler {:type :usage :usage {:input_tokens 1} :diagnostics diag})
+    (t/is (= diag @seen) "the anthropic dispatcher forwards the diagnostic")))

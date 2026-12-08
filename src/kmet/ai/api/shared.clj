@@ -983,7 +983,8 @@
    deferral is a no-op. FINALIZE emits the deferred on-done once the stream
    processor consumed the whole body (skipped on cancel / error / no
    stop-reason)."
-  [{:keys [on-text on-thinking on-signature on-tool-call on-done on-error on-usage]}
+  [{:keys [on-text on-thinking on-signature on-tool-call on-done on-error on-usage
+           on-diagnostics]}
    model-record]
   (let [stop-reason (atom nil)
         stop-reason-error (atom nil) ;; pi output.errorMessage — the
@@ -992,6 +993,8 @@
                                      ;; stop-reason
         errored? (atom false)]
     [(fn [event]
+       (when (some? (:diagnostics event))
+         (when on-diagnostics (on-diagnostics (:diagnostics event))))
        (case (:type event)
          :text (when on-text (on-text (:content event)))
          :thinking (when on-thinking (on-thinking (:content event)))

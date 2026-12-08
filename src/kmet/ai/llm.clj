@@ -105,6 +105,12 @@
                      arrive in more than one chunk (anthropic: message_start,
                      then message_delta) merges them before each call, so the
                      last map is the whole response's.
+     :on-diagnostics — (fn [diagnostics]) — provider-reported reasoning or
+                     thinking blocks withheld from the replayed input (pi:
+                     input_transformations), as a vector of
+                     {:type … :timestamp … :details {:transformations […]}}
+                     maps. Called when an event carries them; last call wins.
+                     For the assistant message/session, never the wire.
      :hooks       — the provider-event bridge for this call, as the four
                      hook keys below (the runtime reads it once per attempt
                      and merges it in; a flat key overrides it).

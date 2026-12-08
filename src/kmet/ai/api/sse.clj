@@ -97,18 +97,38 @@
       (catch Exception e
         [{:type :error :message (str "Parse error: " (ex-message e))}]))))
 
+(defn- anthropic-input-diagnostics
+  "Redacted diagnostic vector for an Anthropic input_transformations array:
+   one diagnostic map, or [] for an empty array so a later empty report
+   clears an earlier one (pi: last assignment wins). Nil for malformed input."
+  [transformations]
+  (when (sequential? transformations)
+    (if (seq transformations)
+      [{:type :anthropic-input-transformations
+        :timestamp (System/currentTimeMillis)
+        :details {:transformations
+                  (mapv #(select-keys % [:type :path :reason]) transformations)}}]
+      [])))
+
 (defn parse-anthropic-event
   "Parse an Anthropic messages SSE (event-name, data) pair into a kmet event
    map: :text, :thinking, :signature, :tool-call, :tool-call-args,
    :message-delta, :done, :ping, :content-block-start, or :unknown.
    :usage rides on message_start (initial counts) and message_delta (final
-   counts) — the wire merges the two (pi accumulateUsage)."
+   counts) — the wire merges the two (pi accumulateUsage). A provider
+   input_transformations array rides on the same events as :diagnostics
+   (pi: Anthropic input transformations); an empty array clears an earlier
+   report (last-wins)."
   [event data]
   (case event
     "message_start"
     (when data
-      (let [d (json/parse-string data true)]
-        {:type :usage :usage (get-in d [:message :usage])}))
+      (let [d (json/parse-string data true)
+            diagnostics (when (contains? (:message d) :input_transformations)
+                          (anthropic-input-diagnostics
+                           (get-in d [:message :input_transformations])))]
+        (cond-> {:type :usage :usage (get-in d [:message :usage])}
+          (some? diagnostics) (assoc :diagnostics diagnostics))))
     "content_block_start"
     (when data
       (let [block (json/parse-string data true)
@@ -148,7 +168,9 @@
             ;; message_stop alone only says "ended" — the real reason rides
             ;; on this event.
             reason (get-in d [:delta :stop_reason])
-            refusal-explanation (get-in d [:delta :stop_details :explanation])]
+            refusal-explanation (get-in d [:delta :stop_details :explanation])
+            diagnostics (when (contains? d :input_transformations)
+                          (anthropic-input-diagnostics (:input_transformations d)))]
         (cond-> {:type :message-delta}
           ;; the stream's final token counts ride here (message_start carries
           ;; the initial ones); pi merges the two field-wise
@@ -161,7 +183,8 @@
                           ("refusal" "sensitive") :error
                           reason))
           (and (= reason "refusal") refusal-explanation)
-          (assoc :error-message refusal-explanation))))
+          (assoc :error-message refusal-explanation)
+          (some? diagnostics) (assoc :diagnostics diagnostics))))
     "error"
     {:type :error :message (or data "Anthropic stream error")}
     "message_stop"
@@ -192,13 +215,34 @@
   (when (= "reasoning" (:type item))
     {:type :signature :content (json/generate-string item)}))
 
+(defn- openai-input-diagnostics
+  "Redacted diagnostic vector for an OpenAI Responses input_transformations
+   array, or nil. Keeps only withheld reasoning items (pi:
+   appendReasoningRemovals); turn_boundary removals are the pre-GPT-5.6
+   normal behavior and storing them would grow the session quadratically.
+   Malformed input yields nil."
+  [response]
+  (let [transformations (:input_transformations response)]
+    (when (sequential? transformations)
+      (let [removals (filter #(and (= "reasoning" (:type %))
+                                   (= "removed" (:action %))
+                                   (not= "turn_boundary" (:reason %)))
+                             transformations)]
+        (when (seq removals)
+          [{:type :openai-input-transformations
+            :timestamp (System/currentTimeMillis)
+            :details {:transformations
+                      (mapv #(select-keys % [:type :id :action :reason])
+                            removals)}}])))))
+
 (defn- responses-terminal-events
   "Events for the terminal response.completed / response.incomplete events
    (pi finalizeResponse): the reasoning signatures backfilled from the
    terminal response output (Azure can omit encrypted_content from
    output_item.done but include it here), the provider-native usage
    (input_tokens includes cached/cache-write tokens — usage/entry-usage
-   (kmet.ai.usage) subtracts them) and the stop reason. Completed responses with
+   (kmet.ai.usage) subtracts them), the withheld-reasoning diagnostic (pi:
+   appendReasoningRemovals) and the stop reason. Completed responses with
    tool-call slots map :stop to :tool-use (pi: output.content has a toolCall).
    Non-max-output incomplete responses surface as an error (pi: stopReason
    'error' + errorMessage). response.done is codex's terminal event (pi
@@ -211,6 +255,10 @@
         incomplete-reason (get-in response [:incomplete_details :reason])
         usage (:usage response)
         tool-calls? (seq (:slots @state))
+        diagnostics (openai-input-diagnostics response)
+        done (fn [stop-reason]
+               (cond-> {:type :done :stop-reason stop-reason}
+                 (some? diagnostics) (assoc :diagnostics diagnostics)))
         ;; Only a terminal item that still carries encrypted_content can
         ;; backfill a signature; a stripped copy must not replace the one
         ;; response.output_item.done already stored.
@@ -222,10 +270,10 @@
     (swap! state assoc :saw-terminal? true)
     (cond-> signatures
       usage (conj {:type :usage :usage usage})
-      (and (= "completed" status) tool-calls?) (conj {:type :done :stop-reason :tool-use})
-      (and (= "completed" status) (not tool-calls?)) (conj {:type :done :stop-reason :stop})
+      (and (= "completed" status) tool-calls?) (conj (done :tool-use))
+      (and (= "completed" status) (not tool-calls?)) (conj (done :stop))
       (and (= "incomplete" status) (= "max_output_tokens" incomplete-reason))
-      (conj {:type :done :stop-reason :length})
+      (conj (done :length))
       (and (= "incomplete" status) (not= "max_output_tokens" incomplete-reason))
       (conj {:type :error
              :message (str "Response incomplete: " (or incomplete-reason "unknown reason"))})
