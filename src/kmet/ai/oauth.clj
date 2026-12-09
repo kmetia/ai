@@ -66,11 +66,6 @@
   "PKCE verifier + challenge (pi pkce.ts) — kmet.net.oauth/generate-pkce."
   oauth-lib/generate-pkce)
 
-(defn- random-hex
-  "N random bytes as lowercase hex (pi createState)."
-  [n]
-  (oauth-lib/random-hex n))
-
 ;; ─── OAuth callback server + login pages — machinery in kmet.net.oauth ──
 ;; Babashka has no bundled HTTP server, so the one-shot loopback callback is
 ;; a plain java.net.ServerSocket: read one HTTP request, answer it, close.
