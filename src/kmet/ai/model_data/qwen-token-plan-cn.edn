@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-11T15:40:44Z"
  :provider {:id :qwen-token-plan-cn
             :name "Qwen Token Plan (CN)"
             :env-vars ["QWEN_TOKEN_PLAN_CN_API_KEY"]
@@ -288,6 +288,28 @@
     :compat {:supports-store false
              :supports-developer-role false
              :supports-reasoning-effort false
+             :thinking-format :qwen
+             :supports-strict-mode true}}
+   "kimi-k3.1-pro"
+   {:id "kimi-k3.1-pro"
+    :name "Kimi K3.1 Pro"
+    :provider :qwen-token-plan-cn
+    :api :openai-completions
+    :base-url "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low nil
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 1048576
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort true
              :thinking-format :qwen
              :supports-strict-mode true}}
    "qwen3.6-flash"

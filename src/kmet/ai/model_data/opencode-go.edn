@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-07T22:25:31Z"
+ :generated-at "2026-12-11T15:40:44Z"
  :provider {:id :opencode-go
             :name "OpenCode Go"
             :env-vars ["OPENCODE_API_KEY"]
@@ -436,6 +436,13 @@
     :api :openai-completions
     :base-url "https://opencode.ai/zen/go/v1"
     :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
     :input [:text :image]
     :cost {:input 1 :output 2.7 :cache-read 0.1 :cache-write 0}
     :context-window 1000000
@@ -513,6 +520,25 @@
            :cache-write 0}
     :context-window 500000
     :max-tokens 500000
+    :compat {:session-affinity-format :openai-nosession}}
+   "muse-ember-1.1-free"
+   {:id "muse-ember-1.1-free"
+    :name "Muse Ember 1.1 Free"
+    :provider :opencode-go
+    :api :openai-responses
+    :base-url "https://opencode.ai/zen/go/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 270000
     :compat {:session-affinity-format :openai-nosession}}
    "muse-spark-1.2-contributor"
    {:id "muse-spark-1.2-contributor"

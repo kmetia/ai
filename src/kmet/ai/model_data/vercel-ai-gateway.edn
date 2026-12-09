@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-07T22:25:31Z"
+ :generated-at "2026-12-11T15:40:44Z"
  :provider {:id :vercel-ai-gateway
             :name "Vercel AI Gateway"
             :env-vars ["AI_GATEWAY_API_KEY"]
@@ -1418,6 +1418,17 @@
     :reasoning true
     :input [:text :image]
     :cost {:input 0.1 :output 0.5 :cache-read 0.004 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 1048576}
+   "meta/muse-ember-1.1"
+   {:id "meta/muse-ember-1.1"
+    :name "Muse Ember 1.1"
+    :provider :vercel-ai-gateway
+    :api :anthropic-messages
+    :base-url "https://ai-gateway.vercel.sh"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576}
    "meta/muse-glimmer-30b"
@@ -3173,17 +3184,6 @@
     :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
     :context-window 256000
     :max-tokens 256000}
-   "stealth/tinsel-alpha"
-   {:id "stealth/tinsel-alpha"
-    :name "Tinsel Alpha"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 1048576}
    "stepfun/step-3.7-flash"
    {:id "stepfun/step-3.7-flash"
     :name "Step 3.7 Flash"

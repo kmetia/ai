@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-11-19T11:11:44Z"
+ :generated-at "2026-12-11T15:40:44Z"
  :provider {:id :kimi-coding
             :name "Kimi For Coding"
             :env-vars ["KIMI_API_KEY"]
@@ -60,7 +60,7 @@
     :compat {:force-adaptive-thinking true}}
    "kimi-for-coding"
    {:id "kimi-for-coding"
-    :name "kimi-for-coding"
+    :name "Kimi K2.8 Preview"
     :provider :kimi-coding
     :api :anthropic-messages
     :base-url "https://api.kimi.com/coding"
