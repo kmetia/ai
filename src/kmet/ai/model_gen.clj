@@ -2349,7 +2349,7 @@
    "xai/grok-4.6"                      [:xai "grok-4.6"]
    "zai-org/GLM-5"                     [:huggingface "zai-org/GLM-5"]
    "zai-org/GLM-5.1"                   [:openrouter "z-ai/glm-5.1"]
-   "zai-org/GLM-5.2"                   [:zai "glm-5.2"]
+   "zai-org/GLM-5.2"                   [:huggingface "zai-org/GLM-5.2"]
    "zai-org/GLM-5.2-Fast"              [:baseten "zai-org/GLM-5.2"]
    "zai-org/GLM-5.3"                   [:zai "glm-5.3"]))
 
@@ -2363,6 +2363,7 @@
     "moonshotai/Kimi-K2.5"
     "zai-org/GLM-5"
     "zai-org/GLM-5.1"
+    "zai-org/GLM-5.2"
     "zai-org/GLM-5.2-Fast"})
 
 (def ^:private commandcode-price-aliases
@@ -2536,7 +2537,7 @@
    {:id "gemini-3.7-flash" :ref [:google "gemini-3.7-flash"] :cost (open-design-cost 0.75 3.75 0.075 0)}
    {:id "gemini-3.8-flash" :ref [:google "gemini-3.8-flash"] :cost (open-design-cost 0.75 3.75 0.075 0.08333)}
    ;; Z.AI
-   {:id "glm-5.2" :ref [:zai "glm-5.2"] :cost (open-design-cost 1.4 4.4 0.26 0)}
+   {:id "glm-5.2" :ref [:huggingface "zai-org/GLM-5.2"] :cost (open-design-cost 1.4 4.4 0.26 0)}
    {:id "glm-5.3-flash" :ref [:zai "glm-5.3-flash"] :cost (open-design-cost 0.075 0.25 0.015 0)}
    {:id "glm-5.3-flashx" :name "GLM-5.3 Flash-X" :ref [:openrouter "z-ai/glm-5.3-flashx"] :cost (open-design-cost 0.37 1.25 0.075 0)}
    ;; OpenAI

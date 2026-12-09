@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :cloudflare-ai-gateway
             :name "Cloudflare AI Gateway"
             :env-vars ["CLOUDFLARE_API_KEY" "CLOUDFLARE_ACCOUNT_ID" "CLOUDFLARE_GATEWAY_ID"]
@@ -262,63 +262,6 @@
     :context-window 128000
     :max-tokens 16384
     :compat {:supports-strict-mode true}}
-   "gpt-5"
-   {:id "gpt-5"
-    :name "GPT-5"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal "minimal"
-                         :off nil
-                         :xhigh nil}
-    :input [:text :image]
-    :cost {:input 1.25 :output 10 :cache-read 0.125 :cache-write 0}
-    :context-window 128000
-    :max-tokens 128000
-    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
-   "gpt-5-mini"
-   {:id "gpt-5-mini"
-    :name "GPT-5 Mini"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal "minimal"
-                         :off nil
-                         :xhigh nil}
-    :input [:text :image]
-    :cost {:input 0.25 :output 2 :cache-read 0.025 :cache-write 0}
-    :context-window 128000
-    :max-tokens 128000
-    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
-   "gpt-5-nano"
-   {:id "gpt-5-nano"
-    :name "GPT-5 Nano"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal "minimal"
-                         :off nil
-                         :xhigh nil}
-    :input [:text :image]
-    :cost {:input 0.05 :output 0.4 :cache-read 0.005 :cache-write 0}
-    :context-window 128000
-    :max-tokens 128000
-    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
    "gpt-5.1"
    {:id "gpt-5.1"
     :name "GPT-5.1"
@@ -648,7 +591,7 @@
                          :max "max"
                          :medium "medium"
                          :minimal nil
-                         :off "none"
+                         :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
     :cost {:input 8
@@ -671,7 +614,7 @@
                          :max "max"
                          :medium "medium"
                          :minimal nil
-                         :off "none"
+                         :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
     :cost {:input 2
@@ -682,25 +625,29 @@
     :context-window 1050000
     :max-tokens 128000
     :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
-   "o3"
-   {:id "o3"
-    :name "o3"
+   "gpt-6.3-astra"
+   {:id "gpt-6.3-astra"
+    :name "GPT-6.3 Astra"
     :provider :cloudflare-ai-gateway
     :api :openai-responses
     :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
     :reasoning true
     :thinking-level-map {:high "high"
                          :low "low"
-                         :max nil
+                         :max "max"
                          :medium "medium"
                          :minimal nil
                          :off nil
-                         :xhigh nil}
+                         :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 2 :output 8 :cache-read 0.5 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000
-    :compat {:supports-strict-mode true}}
+    :cost {:input 8
+           :tiers [{:input 16 :input-tokens-above 272000 :output 60 :cache-read 0.8 :cache-write 20}]
+           :output 40
+           :cache-read 0.4
+           :cache-write 10}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
    "o3-mini"
    {:id "o3-mini"
     :name "o3-mini"

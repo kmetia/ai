@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:44Z"
+ :generated-at "2026-12-15T13:14:26Z"
  :provider {:id :commandcode
             :name "Command Code"
             :env-vars ["CMD_API_KEY"]
@@ -261,7 +261,7 @@
     :input [:text :image]
     :cost {:input 0.4 :output 3 :cache-read 0.04 :cache-write 0}
     :context-window 262144
-    :max-tokens 235929
+    :max-tokens 131072
     :compat {:thinking-format :openrouter}}
    "Qwen/Qwen3.8-Flash"
    {:id "Qwen/Qwen3.8-Flash"
@@ -770,6 +770,17 @@
     :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 2.5}
     :context-window 1050000
     :max-tokens 32768}
+   "gpt-6.3-astra"
+   {:id "gpt-6.3-astra"
+    :name "GPT-6.3 Astra"
+    :provider :commandcode
+    :api :openai-completions
+    :base-url "https://api.commandcode.ai/provider/v1"
+    :reasoning false
+    :input [:text]
+    :cost {:input 8 :output 40 :cache-read 0.4 :cache-write 10}
+    :context-window 1050000
+    :max-tokens 32768}
    "inclusionai/ling-3.1-flash"
    {:id "inclusionai/ling-3.1-flash"
     :name "Ling 3.1 Flash"
@@ -823,17 +834,6 @@
     :reasoning false
     :input [:text]
     :cost {:input 0.07 :output 0.35 :cache-read 0.002 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 32768}
-   "meta/muse-ember-1.1:free"
-   {:id "meta/muse-ember-1.1:free"
-    :name "Muse Ember 1.1"
-    :provider :commandcode
-    :api :openai-completions
-    :base-url "https://api.commandcode.ai/provider/v1"
-    :reasoning false
-    :input [:text]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
     :context-window 1048576
     :max-tokens 32768}
    "meta/muse-spark-1.1"
@@ -1283,7 +1283,7 @@
     :input [:text :image]
     :cost {:input 1 :output 4.05 :cache-read 0.17 :cache-write 0}
     :context-window 256000
-    :max-tokens 471859
+    :max-tokens 262144
     :compat {:thinking-format :openrouter}}
    "thinkingmachines/inkling-2-mini"
    {:id "thinkingmachines/inkling-2-mini"
@@ -1451,16 +1451,16 @@
     :base-url "https://api.commandcode.ai/provider/v1"
     :reasoning true
     :thinking-level-map {:high "high"
-                         :low "high"
-                         :max "max"
-                         :medium "high"
+                         :low nil
+                         :max nil
+                         :medium nil
                          :minimal nil
+                         :off "none"
                          :xhigh "xhigh"}
     :input [:text]
     :cost {:input 1.4 :output 4.4 :cache-read 0.26 :cache-write 0}
     :context-window 1000000
-    :max-tokens 131072
-    :compat {:thinking-format :zai}}
+    :max-tokens 131072}
    "zai-org/GLM-5.2-Fast"
    {:id "zai-org/GLM-5.2-Fast"
     :name "GLM-5.2 Fast"
@@ -1478,7 +1478,7 @@
     :input [:text :image]
     :cost {:input 3 :output 10.25 :cache-read 0.5 :cache-write 0}
     :context-window 1000000
-    :max-tokens 262144}
+    :max-tokens 131072}
    "zai-org/GLM-5.3"
    {:id "zai-org/GLM-5.3"
     :name "GLM-5.3"

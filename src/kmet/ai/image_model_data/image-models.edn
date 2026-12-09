@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:45Z"
+ :generated-at "2026-12-15T13:12:13Z"
  :provider {:id :openrouter :name "OpenRouter"}
  :models
  {"black-forest-labs/flux-3-1-image"
@@ -612,6 +612,15 @@
    :api :openrouter-images
    :base-url "https://openrouter.ai/api/v1"
    :input [:text :image]
+   :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+   :output [:image]}
+  "recraft/remove-background"
+  {:id "recraft/remove-background"
+   :name "Recraft: Remove Background"
+   :provider :openrouter
+   :api :openrouter-images
+   :base-url "https://openrouter.ai/api/v1"
+   :input [:image]
    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
    :output [:image]}
   "sourceful/riverflow-v2-fast"

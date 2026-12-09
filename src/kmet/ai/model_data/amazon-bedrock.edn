@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:44Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :amazon-bedrock
             :name "Amazon Bedrock"
             :env-vars []
@@ -1107,6 +1107,23 @@
     :context-window 1050000
     :max-tokens 128000
     :compat {:supports-strict-mode true}}
+   "global.openai.gpt-6.3-astra"
+   {:id "global.openai.gpt-6.3-astra"
+    :name "GPT-6.3 Astra (Global)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8
+           :tiers [{:input 16 :input-tokens-above 272000 :output 60 :cache-read 0.8 :cache-write 20}]
+           :output 40
+           :cache-read 0.4
+           :cache-write 10}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "global.xai.grok-4.6"
    {:id "global.xai.grok-4.6"
     :name "Grok 4.6 (Global)"
@@ -1880,6 +1897,23 @@
     :context-window 1050000
     :max-tokens 128000
     :compat {:supports-strict-mode true}}
+   "openai.gpt-6.3-astra"
+   {:id "openai.gpt-6.3-astra"
+    :name "GPT-6.3 Astra"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8.8
+           :tiers [{:input 17.6 :input-tokens-above 272000 :output 66 :cache-read 0.88 :cache-write 22}]
+           :output 44
+           :cache-read 0.44
+           :cache-write 11}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "openai.gpt-oss-120b"
    {:id "openai.gpt-oss-120b"
     :name "gpt-oss-120b"
@@ -2605,6 +2639,23 @@
            :output 11
            :cache-read 0.11
            :cache-write 2.75}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
+   "us.openai.gpt-6.3-astra"
+   {:id "us.openai.gpt-6.3-astra"
+    :name "GPT-6.3 Astra (US)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8.8
+           :tiers [{:input 17.6 :input-tokens-above 272000 :output 66 :cache-read 0.88 :cache-write 22}]
+           :output 44
+           :cache-read 0.44
+           :cache-write 11}
     :context-window 1050000
     :max-tokens 128000
     :compat {:supports-strict-mode true}}

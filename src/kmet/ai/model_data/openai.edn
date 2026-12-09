@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :openai
             :name "OpenAI"
             :env-vars ["OPENAI_API_KEY"]
@@ -339,6 +339,31 @@
              :supports-additional-tools true
              :supports-explicit-prompt-cache-mode true
              :supports-mid-convo-system-messages true}}
+   "gpt-6-luna-healthcare"
+   {:id "gpt-6-luna-healthcare"
+    :name "GPT-6 Luna Healthcare"
+    :provider :openai
+    :api :openai-responses
+    :base-url "https://api.openai.com/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0.1
+           :tiers [{:input 0.2 :input-tokens-above 272000 :output 0.75 :cache-read 0.02 :cache-write 0.25}]
+           :output 0.5
+           :cache-read 0.01
+           :cache-write 0.125}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true
+             :supports-openai-grammar-tools true
+             :supports-explicit-prompt-cache-mode true}}
    "gpt-6-sol"
    {:id "gpt-6-sol"
     :name "GPT-6 Sol"
@@ -446,6 +471,31 @@
              :supports-additional-tools true
              :supports-explicit-prompt-cache-mode true
              :supports-mid-convo-system-messages true}}
+   "gpt-6.1-terra-healthcare"
+   {:id "gpt-6.1-terra-healthcare"
+    :name "GPT-6.1 Terra Healthcare"
+    :provider :openai
+    :api :openai-responses
+    :base-url "https://api.openai.com/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 1
+           :tiers [{:input 2 :input-tokens-above 272000 :output 7.5 :cache-read 0.1 :cache-write 2.5}]
+           :output 5
+           :cache-read 0.05
+           :cache-write 1.25}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true
+             :supports-openai-grammar-tools true
+             :supports-explicit-prompt-cache-mode true}}
    "gpt-6.2-astra"
    {:id "gpt-6.2-astra"
     :name "GPT-6.2 Astra"
@@ -541,6 +591,56 @@
            :output 10
            :cache-read 0.1
            :cache-write 2.5}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true
+             :supports-openai-grammar-tools true
+             :supports-explicit-prompt-cache-mode true}}
+   "gpt-6.3-astra"
+   {:id "gpt-6.3-astra"
+    :name "GPT-6.3 Astra"
+    :provider :openai
+    :api :openai-responses
+    :base-url "https://api.openai.com/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8
+           :tiers [{:input 16 :input-tokens-above 272000 :output 60 :cache-read 0.8 :cache-write 20}]
+           :output 40
+           :cache-read 0.4
+           :cache-write 10}
+    :context-window 1050000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true
+             :supports-openai-grammar-tools true
+             :supports-explicit-prompt-cache-mode true}}
+   "gpt-6.3-astra-healthcare"
+   {:id "gpt-6.3-astra-healthcare"
+    :name "GPT-6.3 Astra Healthcare"
+    :provider :openai
+    :api :openai-responses
+    :base-url "https://api.openai.com/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8
+           :tiers [{:input 16 :input-tokens-above 272000 :output 60 :cache-read 0.8 :cache-write 20}]
+           :output 40
+           :cache-read 0.4
+           :cache-write 10}
     :context-window 1050000
     :max-tokens 128000
     :compat {:supports-strict-mode true

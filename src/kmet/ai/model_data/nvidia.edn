@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:44Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :nvidia
             :name "NVIDIA NIM"
             :env-vars ["NVIDIA_API_KEY"]
@@ -9,24 +9,6 @@
   {"minimaxai/minimax-m3.1-flash"
    {:id "minimaxai/minimax-m3.1-flash"
     :name "MiniMax-M3.1-Flash"
-    :provider :nvidia
-    :api :openai-completions
-    :base-url "https://integrate.api.nvidia.com/v1"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 262144
-    :max-tokens 262144
-    :headers {"NVCF-POLL-SECONDS" "3600"}
-    :compat {:supports-store false
-             :supports-developer-role false
-             :supports-reasoning-effort false
-             :max-tokens-field :max-tokens
-             :supports-long-cache-retention false
-             :supports-strict-mode false}}
-   "mistralai/mistral-large-4-1t-a52b"
-   {:id "mistralai/mistral-large-4-1t-a52b"
-    :name "Mistral Large 4"
     :provider :nvidia
     :api :openai-completions
     :base-url "https://integrate.api.nvidia.com/v1"

@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:44Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :opencode-go
             :name "OpenCode Go"
             :env-vars ["OPENCODE_API_KEY"]
@@ -145,7 +145,7 @@
              :supports-strict-mode true}}
    "deepseek-v4.1-flash"
    {:id "deepseek-v4.1-flash"
-    :name "DeepSeek V4.1 Flash 1017"
+    :name "DeepSeek V4.1 Flash 1214"
     :provider :opencode-go
     :api :openai-completions
     :base-url "https://opencode.ai/zen/go/v1"

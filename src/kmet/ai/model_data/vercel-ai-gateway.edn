@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-11T15:40:44Z"
+ :generated-at "2026-12-15T13:12:12Z"
  :provider {:id :vercel-ai-gateway
             :name "Vercel AI Gateway"
             :env-vars ["AI_GATEWAY_API_KEY"]
@@ -916,6 +916,17 @@
     :cost {:input 1.2 :output 4.8 :cache-read 0.024 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576}
+   "deepseek/deepseek-v4.1-flash-1214"
+   {:id "deepseek/deepseek-v4.1-flash-1214"
+    :name "DeepSeek V4.1 Flash 1214"
+    :provider :vercel-ai-gateway
+    :api :anthropic-messages
+    :base-url "https://ai-gateway.vercel.sh"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.3 :output 1.2 :cache-read 0.007 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144}
    "deepseek/deepseek-v4.1-flash-fast"
    {:id "deepseek/deepseek-v4.1-flash-fast"
     :name "DeepSeek V4.1 Flash Fast"
@@ -2022,18 +2033,7 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 1.25 :output 10 :cache-read 0.125 :cache-write 0}
-    :context-window 400000
-    :max-tokens 128000}
-   "openai/gpt-5-batch"
-   {:id "openai/gpt-5-batch"
-    :name "GPT-5 (Batch)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0.625 :output 5 :cache-read 0.0625 :cache-write 0}
+    :cost {:input 1.25 :output 10 :cache-read 0.13 :cache-write 0}
     :context-window 400000
     :max-tokens 128000}
    "openai/gpt-5-codex"
@@ -2047,17 +2047,6 @@
     :cost {:input 1.25 :output 10 :cache-read 0.13 :cache-write 0}
     :context-window 400000
     :max-tokens 128000}
-   "openai/gpt-5-fast"
-   {:id "openai/gpt-5-fast"
-    :name "GPT-5 (Fast)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 2.5 :output 20 :cache-read 0.25 :cache-write 0}
-    :context-window 400000
-    :max-tokens 128000}
    "openai/gpt-5-mini"
    {:id "openai/gpt-5-mini"
     :name "GPT-5 mini"
@@ -2066,29 +2055,7 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.25 :output 2 :cache-read 0.025 :cache-write 0}
-    :context-window 400000
-    :max-tokens 128000}
-   "openai/gpt-5-mini-batch"
-   {:id "openai/gpt-5-mini-batch"
-    :name "GPT-5 mini (Batch)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0.125 :output 1 :cache-read 0.0125 :cache-write 0}
-    :context-window 400000
-    :max-tokens 128000}
-   "openai/gpt-5-mini-fast"
-   {:id "openai/gpt-5-mini-fast"
-    :name "GPT-5 mini (Fast)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0.45 :output 3.6 :cache-read 0.045 :cache-write 0}
+    :cost {:input 0.25 :output 2 :cache-read 0.03 :cache-write 0}
     :context-window 400000
     :max-tokens 128000}
    "openai/gpt-5-nano"
@@ -2099,42 +2066,9 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.05 :output 0.4 :cache-read 0.005 :cache-write 0}
+    :cost {:input 0.05 :output 0.4 :cache-read 0.01 :cache-write 0}
     :context-window 400000
     :max-tokens 128000}
-   "openai/gpt-5-nano-batch"
-   {:id "openai/gpt-5-nano-batch"
-    :name "GPT-5 nano (Batch)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 0.025 :output 0.2 :cache-read 0.0025 :cache-write 0}
-    :context-window 400000
-    :max-tokens 128000}
-   "openai/gpt-5-pro"
-   {:id "openai/gpt-5-pro"
-    :name "GPT-5 pro"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 15 :output 120 :cache-read 0 :cache-write 0}
-    :context-window 400000
-    :max-tokens 272000}
-   "openai/gpt-5-pro-batch"
-   {:id "openai/gpt-5-pro-batch"
-    :name "GPT-5 pro (Batch)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 7.5 :output 60 :cache-read 0 :cache-write 0}
-    :context-window 400000
-    :max-tokens 272000}
    "openai/gpt-5.1-codex"
    {:id "openai/gpt-5.1-codex"
     :name "GPT-5.1-Codex"
@@ -2766,6 +2700,30 @@
     :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 5}
     :context-window 1050000
     :max-tokens 128000}
+   "openai/gpt-6.3-astra"
+   {:id "openai/gpt-6.3-astra"
+    :name "GPT-6.3 Astra"
+    :provider :vercel-ai-gateway
+    :api :anthropic-messages
+    :base-url "https://ai-gateway.vercel.sh"
+    :reasoning true
+    :thinking-level-map {:xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 8 :output 40 :cache-read 0.4 :cache-write 10}
+    :context-window 1050000
+    :max-tokens 128000}
+   "openai/gpt-6.3-astra-fast"
+   {:id "openai/gpt-6.3-astra-fast"
+    :name "GPT-6.3 Astra (Fast)"
+    :provider :vercel-ai-gateway
+    :api :anthropic-messages
+    :base-url "https://ai-gateway.vercel.sh"
+    :reasoning true
+    :thinking-level-map {:xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 16 :output 80 :cache-read 0.8 :cache-write 20}
+    :context-window 1050000
+    :max-tokens 128000}
    "openai/gpt-oss-120b"
    {:id "openai/gpt-oss-120b"
     :name "GPT OSS 120B"
@@ -2821,28 +2779,6 @@
     :cost {:input 15 :output 60 :cache-read 7.5 :cache-write 0}
     :context-window 200000
     :max-tokens 100000}
-   "openai/o3"
-   {:id "openai/o3"
-    :name "o3"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 2 :output 8 :cache-read 0.5 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000}
-   "openai/o3-fast"
-   {:id "openai/o3-fast"
-    :name "o3 (Fast)"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 3.5 :output 14 :cache-read 0.875 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000}
    "openai/o3-mini"
    {:id "openai/o3-mini"
     :name "o3-mini"
@@ -2852,17 +2788,6 @@
     :reasoning true
     :input [:text]
     :cost {:input 1.1 :output 4.4 :cache-read 0.55 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000}
-   "openai/o3-pro"
-   {:id "openai/o3-pro"
-    :name "o3 Pro"
-    :provider :vercel-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://ai-gateway.vercel.sh"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 20 :output 80 :cache-read 0 :cache-write 0}
     :context-window 200000
     :max-tokens 100000}
    "openai/o4-mini"
@@ -2895,7 +2820,7 @@
     :base-url "https://ai-gateway.vercel.sh"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.125 :output 0.5 :cache-read 0.015 :cache-write 0}
+    :cost {:input 0.07 :output 0.5 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
     :max-tokens 1048576}
    "quiverai/arrow-2"
