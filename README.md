@@ -47,9 +47,11 @@ The `:test` alias uses the sibling `../host` and `../net` checkouts.
     bb test
     jolt test
 
-The JVM suite uses `clojure -M:test`. App-specific integration tests (message
-conversion, the OAuth login screens and the end-to-end loop) live with the
-application in `kmet-agent`.
+The JVM test classpath is `clojure -M:test`; it opens a REPL, where you can
+require the test namespaces and run `clojure.test/run-tests`. There is no
+separate JVM test runner equivalent to the `bb`/`jolt` tasks.
+App-specific integration tests (message conversion, the OAuth login
+screens and the end-to-end loop) live with the application in `kmet-agent`.
 
 ## License
 
