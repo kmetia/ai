@@ -3,10 +3,12 @@
 
    Attribution identifies the agent to providers that track usage by
    origin: OpenRouter (HTTP-Referer / X-OpenRouter-Title), NVIDIA NIM
-   (X-BILLING-INVOKE-ORIGIN), Cloudflare (User-Agent), and OpenCode session
-   headers. pi gates the default attribution on install telemetry (default
-   true); kmet has no telemetry, so the headers are always sent and the
-   gate is dropped. OpenCode session headers are not gated in pi either."
+   (X-BILLING-INVOKE-ORIGIN), Cloudflare (User-Agent), plus provider
+   session headers (OpenCode attribution, CommandCode's required
+   CommandCode-Session-Id). pi gates the default attribution on install
+   telemetry (default true); kmet has no telemetry, so the headers are
+   always sent and the gate is dropped. Session headers are not gated in
+   pi either."
   (:require [clojure.string :as str]
             [kmet.ai.models :as models]))
 
@@ -15,6 +17,7 @@
 (def ^:private cloudflare-api-host "api.cloudflare.com")
 (def ^:private cloudflare-ai-gateway-host "gateway.ai.cloudflare.com")
 (def ^:private opencode-host "opencode.ai")
+(def ^:private commandcode-host "api.commandcode.ai")
 
 (defn- host-of
   "Hostname of a base-url (pi: new URL(baseUrl).hostname — scheme stripped,
@@ -63,16 +66,30 @@
 
     :else nil))
 
+(defn- is-commandcode-model?
+  "CommandCode Provider API: provider :commandcode or hostname
+   api.commandcode.ai. Every request needs a stable per-conversation
+   session id in CommandCode-Session-Id (400 session_id_required without
+   one from 2026-12-23)."
+  [model]
+  (or (= :commandcode (models/provider-family model))
+      (= commandcode-host (host-of (:base-url model)))))
+
 (defn- session-headers
-  "pi getSessionHeaders — OpenCode session attribution (provider
-   opencode/opencode-go or hostname opencode.ai); NOT telemetry-gated.
-   Nil without a session id."
+  "Provider session headers, NOT telemetry-gated: OpenCode attribution
+   (pi getSessionHeaders — provider opencode/opencode-go or hostname
+   opencode.ai) and CommandCode's required CommandCode-Session-Id, sent
+   regardless of cache retention. Nil without a session id."
   [model session-id]
   (when session-id
-    (when (or (contains? #{:opencode :opencode-go} (models/provider-family model))
-              (= opencode-host (host-of (:base-url model))))
+    (cond
+      (or (contains? #{:opencode :opencode-go} (models/provider-family model))
+          (= opencode-host (host-of (:base-url model))))
       {"x-opencode-session" session-id
-       "x-opencode-client" "kmet"})))
+       "x-opencode-client" "kmet"}
+
+      (is-commandcode-model? model)
+      {"CommandCode-Session-Id" session-id})))
 
 (defn merge-provider-attribution-headers
   "pi mergeProviderAttributionHeaders (minus the telemetry gate, which kmet

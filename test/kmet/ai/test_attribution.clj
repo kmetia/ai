@@ -69,7 +69,7 @@
     (t/is (nil? (attr/merge-provider-attribution-headers
                  (model :base-url "https://not-a-matching-host.example/v1") nil)))))
 
-;; ─── OpenCode session headers (pi getSessionHeaders, not telemetry-gated) ──
+;; ─── Provider session headers (not telemetry-gated) ────────────────────────
 
 (t/deftest test-opencode-session-headers
   (t/testing "opencode / opencode-go providers"
@@ -89,6 +89,27 @@
     (t/is (nil? (attr/merge-provider-attribution-headers
                  (model :provider :deepseek) "sess-1"))
           "session headers only for opencode providers/hosts")))
+
+(t/deftest test-commandcode-session-header
+  (t/testing "provider :commandcode and api host send CommandCode-Session-Id"
+    (t/is (= {"CommandCode-Session-Id" "sess-1"}
+             (attr/merge-provider-attribution-headers
+              (model :provider :commandcode
+                     :base-url "https://api.commandcode.ai/provider/v1") "sess-1")))
+    (t/is (= {"CommandCode-Session-Id" "sess-2"}
+             (attr/merge-provider-attribution-headers
+              (model :base-url "https://api.commandcode.ai/provider") "sess-2")))
+    (t/is (= {"CommandCode-Session-Id" "sess-3"}
+             (attr/merge-provider-attribution-headers
+              (model :provider :commandcode#work :base-provider :commandcode
+                     :base-url "https://gateway.example/v1")
+              "sess-3"))
+          "an account alias keeps its base provider's session header"))
+  (t/testing "no session id → no header"
+    (t/is (nil? (attr/merge-provider-attribution-headers
+                 (model :provider :commandcode
+                        :base-url "https://api.commandcode.ai/provider/v1")
+                 nil)))))
 
 ;; ─── Merge order (pi mergeProviderAttributionHeaders) ──────────────────────
 
