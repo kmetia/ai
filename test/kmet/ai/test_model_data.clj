@@ -511,34 +511,13 @@
       (t/is (not (contains? plain :thinking-level-map))
             "models without reasoning metadata get no map"))))
 
-(t/deftest test-commandcode-muse-spark-13-contributor-ref
-  "The contributor SKU resolves against its contributor counterpart: both
-   1.2 and 1.3 point at the opencode-go entries carrying the verified
-   models.dev effort maps (the 1.3 row briefly pointed at the then map-less
-   openrouter entry and lost its thinking levels)."
+(t/deftest test-commandcode-muse-spark-contributor-refs-retired
+  "The contributor SKUs left the CommandCode endpoint and the
+   opencode-go catalog in the 2026-12 bump; their refs are removed
+   so a dormant ref does not outlive its target."
   (let [refs @#'mg/commandcode-canonical-refs]
-    (t/is (= [:opencode-go "muse-spark-1.2-contributor"]
-             (get refs "meta/muse-spark-1.2-contributor")))
-    (t/is (= [:opencode-go "muse-spark-1.3-contributor"]
-             (get refs "meta/muse-spark-1.3-contributor"))))
-  (let [canonical {:id "muse-spark-1.3-contributor" :provider :opencode-go
-                   :api :openai-responses :base-url "https://opencode.ai/zen/go/v1"
-                   :reasoning true :input [:text :image]
-                   :cost {:input 0.1 :output 0.2 :cache-read 0.002 :cache-write 0}
-                   :context-window 1048576 :max-tokens 131072
-                   :thinking-level-map {:high "high" :low "low" :max nil
-                                        :medium "medium" :minimal "minimal"
-                                        :off nil :xhigh "xhigh"}}
-        fetched [{"id" "meta/muse-spark-1.3-contributor"
-                  "name" "Muse Spark 1.3 Contributor"
-                  "context_length" 1048576}]
-        grouped (#'mg/provider-model-index [canonical])
-        out (first (#'mg/process-commandcode fetched grouped {}))]
-    (t/is (= {:high "high" :low "low" :max nil
-              :medium "medium" :minimal "minimal"
-              :off nil :xhigh "xhigh"}
-             (:thinking-level-map out))
-          "the 1.3 contributor keeps its full effort map")))
+    (t/is (nil? (get refs "meta/muse-spark-1.2-contributor")))
+    (t/is (nil? (get refs "meta/muse-spark-1.3-contributor")))))
 
 (t/deftest test-commandcode-deepseek-v41-flash-ref-resolves
   "Regression: the commandcode deepseek-v4.1-flash ref must resolve against

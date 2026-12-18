@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :together
             :name "Together AI"
             :env-vars ["TOGETHER_API_KEY"]
@@ -111,6 +111,44 @@
     :thinking-level-map {:low nil :medium nil :minimal nil}
     :input [:text :image]
     :cost {:input 0.2 :output 0.8 :cache-read 0.004 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort false
+             :thinking-format :together
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode false}}
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+   {:id "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    :name "DeepSeek V4.1 Flash 1214"
+    :provider :together
+    :api :openai-completions
+    :base-url "https://api.together.ai/v1"
+    :reasoning true
+    :thinking-level-map {:low nil :medium nil :minimal nil}
+    :input [:text :image]
+    :cost {:input 0.24 :output 0.96 :cache-read 0.0048 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort false
+             :thinking-format :together
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode false}}
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot"
+   {:id "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot"
+    :name "DeepSeek V4.1 Flash 1214 Spot"
+    :provider :together
+    :api :openai-completions
+    :base-url "https://api.together.ai/v1"
+    :reasoning true
+    :thinking-level-map {:low nil :medium nil :minimal nil}
+    :input [:text :image]
+    :cost {:input 0.06 :output 0.24 :cache-read 0.0012 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-store false

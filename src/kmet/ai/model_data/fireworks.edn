@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :fireworks
             :name "Fireworks AI"
             :env-vars ["FIREWORKS_API_KEY"]
@@ -167,6 +167,21 @@
     :cost {:input 0.15 :output 0.6 :cache-read 0.015 :cache-write 0}
     :context-window 1048576
     :max-tokens 524288
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/models/minimax-m4"
+   {:id "accounts/fireworks/models/minimax-m4"
+    :name "MiniMax-M4"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.8 :output 3.1 :cache-read 0.05 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
     :compat {:supports-long-cache-retention false
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
@@ -381,6 +396,51 @@
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
              :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex"
+   {:id "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex"
+    :name "DeepSeek V4.1 Flash 1214 Flex"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.075 :output 0.6 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot"
+   {:id "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot"
+    :name "DeepSeek V4.1 Flash 1214 Flex Spot"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.0375 :output 0.3 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot"
+   {:id "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot"
+    :name "DeepSeek V4.1 Flash 1214 Spot"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.075 :output 0.3 :cache-read 0.0015 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
    "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast"
    {:id "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast"
     :name "DeepSeek V4.1 Flash 1214 Ultra-fast"
@@ -405,6 +465,21 @@
     :reasoning true
     :input [:text :image]
     :cost {:input 0.1875 :output 0.75 :cache-read 0.00375 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 384000
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot"
+   {:id "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot"
+    :name "DeepSeek V4.1 Flash 1214 Spot (US)"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.09375 :output 0.375 :cache-read 0.001875 :cache-write 0}
     :context-window 1048576
     :max-tokens 384000
     :compat {:supports-long-cache-retention false

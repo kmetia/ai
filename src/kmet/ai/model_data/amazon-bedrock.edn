@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :amazon-bedrock
             :name "Amazon Bedrock"
             :env-vars []
@@ -1233,6 +1233,22 @@
     :cost {:input 1.1 :output 5.5 :cache-read 0.11 :cache-write 1.375}
     :context-window 200000
     :max-tokens 64000}
+   "in.anthropic.claude-haiku-5-5"
+   {:id "in.anthropic.claude-haiku-5-5"
+    :name "Claude Haiku 5.5 (India)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.11
+           :tiers [{:input 0.55 :input-tokens-above 100000 :output 2.75 :cache-read 0.055 :cache-write 0.6875}]
+           :output 0.55
+           :cache-read 0.011
+           :cache-write 0.1375}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "in.anthropic.claude-opus-5"
    {:id "in.anthropic.claude-opus-5"
     :name "Claude Opus 5 (India)"

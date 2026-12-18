@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :github-copilot
             :name "GitHub Copilot"
             :env-vars ["COPILOT_GITHUB_TOKEN"]
@@ -242,6 +242,25 @@
            :cache-write 0}
     :context-window 500000
     :max-tokens 128000
+    :headers {"Copilot-Integration-Id" "vscode-chat"
+              "Editor-Plugin-Version" "copilot-chat/0.35.0"
+              "Editor-Version" "vscode/1.107.0"
+              "User-Agent" "GitHubCopilotChat/0.35.0"}
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort false
+             :supports-strict-mode true}}
+   "kimi-k3.1-pro"
+   {:id "kimi-k3.1-pro"
+    :name "Kimi K3.1 Pro"
+    :provider :github-copilot
+    :api :openai-completions
+    :base-url "https://api.individual.githubcopilot.com"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 2 :output 10 :cache-read 0.2 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 1048576
     :headers {"Copilot-Integration-Id" "vscode-chat"
               "Editor-Plugin-Version" "copilot-chat/0.35.0"
               "Editor-Version" "vscode/1.107.0"

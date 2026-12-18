@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :baseten
             :name "Baseten"
             :env-vars ["BASETEN_API_KEY"]
@@ -72,6 +72,56 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 0.6 :output 2.4 :cache-read 0.014 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort true
+             :thinking-format :openai
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode true}}
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+   {:id "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    :name "DeepSeek V4.1 Flash 1214"
+    :provider :baseten
+    :api :openai-completions
+    :base-url "https://inference.baseten.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.25 :output 1 :cache-read 0.005 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
+    :compat {:supports-store false
+             :supports-developer-role false
+             :supports-reasoning-effort true
+             :thinking-format :openai
+             :max-tokens-field :max-tokens
+             :supports-long-cache-retention false
+             :supports-strict-mode true}}
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast"
+   {:id "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast"
+    :name "DeepSeek V4.1 Flash 1214 Fast"
+    :provider :baseten
+    :api :openai-completions
+    :base-url "https://inference.baseten.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.5 :output 2 :cache-read 0.01 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-store false
@@ -199,8 +249,8 @@
                          :xhigh "xhigh"}
     :input [:text]
     :cost {:input 0.1 :output 0.5 :cache-read 0.1 :cache-write 0}
-    :context-window 128072
-    :max-tokens 128072
+    :context-window 131072
+    :max-tokens 131072
     :compat {:supports-store false
              :supports-developer-role false
              :supports-reasoning-effort true
@@ -327,7 +377,7 @@
     :input [:text :image]
     :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
-    :max-tokens 131072
+    :max-tokens 524288
     :compat {:supports-store false
              :supports-developer-role false
              :supports-reasoning-effort true

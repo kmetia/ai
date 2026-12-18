@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:13Z"
+ :generated-at "2026-12-18T09:13:54Z"
  :provider {:id :openrouter :name "OpenRouter"}
  :models
  {"black-forest-labs/flux-3-1-image"
@@ -239,6 +239,15 @@
   "meta/muse-image"
   {:id "meta/muse-image"
    :name "Meta: Muse Image"
+   :provider :openrouter
+   :api :openrouter-images
+   :base-url "https://openrouter.ai/api/v1"
+   :input [:text :image]
+   :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+   :output [:image]}
+  "meta/muse-image-2"
+  {:id "meta/muse-image-2"
+   :name "Meta: Muse Image 2"
    :provider :openrouter
    :api :openrouter-images
    :base-url "https://openrouter.ai/api/v1"

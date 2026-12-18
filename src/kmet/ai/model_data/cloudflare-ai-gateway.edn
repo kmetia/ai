@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-15T13:12:12Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :cloudflare-ai-gateway
             :name "Cloudflare AI Gateway"
             :env-vars ["CLOUDFLARE_API_KEY" "CLOUDFLARE_ACCOUNT_ID" "CLOUDFLARE_GATEWAY_ID"]
@@ -150,18 +150,6 @@
     :context-window 1000000
     :max-tokens 128000
     :compat {:force-adaptive-thinking true :send-session-affinity-headers true}}
-   "claude-sonnet-4.5"
-   {:id "claude-sonnet-4.5"
-    :name "Claude Sonnet 4.5 (latest)"
-    :provider :cloudflare-ai-gateway
-    :api :anthropic-messages
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/anthropic"
-    :reasoning true
-    :input [:text :image]
-    :cost {:input 3 :output 15 :cache-read 0.3 :cache-write 3.75}
-    :context-window 200000
-    :max-tokens 64000
-    :compat {:send-session-affinity-headers true}}
    "claude-sonnet-4.6"
    {:id "claude-sonnet-4.6"
     :name "Claude Sonnet 4.6"
@@ -224,18 +212,6 @@
     :input [:text :image]
     :cost {:input 0.4 :output 1.6 :cache-read 0.1 :cache-write 0}
     :context-window 1047576
-    :max-tokens 32768
-    :compat {:supports-strict-mode true}}
-   "gpt-4.1-nano"
-   {:id "gpt-4.1-nano"
-    :name "GPT-4.1 nano"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning false
-    :input [:text :image]
-    :cost {:input 0.1 :output 0.4 :cache-read 0.03 :cache-write 0}
-    :context-window 1000000
     :max-tokens 32768
     :compat {:supports-strict-mode true}}
    "gpt-4o"
@@ -647,42 +623,4 @@
            :cache-write 10}
     :context-window 1050000
     :max-tokens 128000
-    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}
-   "o3-mini"
-   {:id "o3-mini"
-    :name "o3-mini"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal nil
-                         :off nil
-                         :xhigh nil}
-    :input [:text]
-    :cost {:input 1.1 :output 4.4 :cache-read 0.55 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000
-    :compat {:supports-strict-mode true}}
-   "o4-mini"
-   {:id "o4-mini"
-    :name "o4-mini"
-    :provider :cloudflare-ai-gateway
-    :api :openai-responses
-    :base-url "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai"
-    :reasoning true
-    :thinking-level-map {:high "high"
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal nil
-                         :off nil
-                         :xhigh nil}
-    :input [:text :image]
-    :cost {:input 1.1 :output 4.4 :cache-read 0.275 :cache-write 0}
-    :context-window 200000
-    :max-tokens 100000
-    :compat {:supports-strict-mode true}}}}}
+    :compat {:supports-strict-mode true :supports-openai-grammar-tools true}}}}}

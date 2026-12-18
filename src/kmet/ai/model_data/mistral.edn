@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-18T09:13:53Z"
  :provider {:id :mistral
             :name "Mistral"
             :env-vars ["MISTRAL_API_KEY"]
@@ -115,6 +115,28 @@
     :input [:text :image]
     :cost {:input 0.15 :output 0.15 :cache-read 0.015 :cache-write 0}
     :context-window 262144
+    :max-tokens 262144}
+   "mistral-5-flash"
+   {:id "mistral-5-flash"
+    :name "Mistral 5 Flash"
+    :provider :mistral
+    :api :mistral-conversations
+    :base-url "https://api.mistral.ai"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.21 :output 0.6 :cache-read 0.025 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144}
+   "mistral-5-nano"
+   {:id "mistral-5-nano"
+    :name "Mistral 5 Nano"
+    :provider :mistral
+    :api :mistral-conversations
+    :base-url "https://api.mistral.ai"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.105 :output 0.3 :cache-read 0.0125 :cache-write 0}
+    :context-window 1048576
     :max-tokens 262144}
    "mistral-large-2512"
    {:id "mistral-large-2512"
@@ -256,6 +278,6 @@
     :base-url "https://api.mistral.ai"
     :reasoning true
     :input [:text :image]
-    :cost {:input 1.4 :output 4.4 :cache-read 0.14 :cache-write 0}
+    :cost {:input 1.4 :output 4.4 :cache-read 0.18 :cache-write 0}
     :context-window 1048576
     :max-tokens 128000}}}}
