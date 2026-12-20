@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-20T13:06:56Z"
+ :generated-at "2026-12-22T15:59:15Z"
  :provider {:id :openrouter
             :name "OpenRouter"
             :env-vars ["OPENROUTER_API_KEY"]
@@ -123,7 +123,7 @@
     :reasoning true
     :thinking-level-map {:off nil}
     :input [:text]
-    :cost {:input 0.5 :output 1.5 :cache-read 0.015 :cache-write 0}
+    :cost {:input 0.439 :output 1.322 :cache-read 0.015 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false
@@ -710,6 +710,27 @@
     :compat {:thinking-format :openrouter
              :supports-strict-mode true
              :send-session-affinity-headers true}}
+   "anthropic/claude-opus-5.6"
+   {:id "anthropic/claude-opus-5.6"
+    :name "Anthropic: Claude Opus 5.6"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 5}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
    "anthropic/claude-opus-5:batch"
    {:id "anthropic/claude-opus-5:batch"
     :name "Anthropic: Claude Opus 5 (batch)"
@@ -845,6 +866,27 @@
                          :xhigh "xhigh"}
     :input [:text :image]
     :cost {:input 1 :output 5 :cache-read 0.05 :cache-write 1.25}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
+   "anthropic/claude-sonnet-5.6"
+   {:id "anthropic/claude-sonnet-5.6"
+    :name "Anthropic: Claude Sonnet 5.6"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 2.5}
     :context-window 1000000
     :max-tokens 128000
     :compat {:thinking-format :openrouter
@@ -1277,7 +1319,7 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.881228 :output 1.5082 :cache-read 0.2 :cache-write 0}
+    :cost {:input 0.86711 :output 1.5228 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 393216
     :compat {:supports-developer-role false
@@ -1323,7 +1365,7 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.05 :output 0.48 :cache-read 0.018 :cache-write 0}
+    :cost {:input 0.13 :output 0.59 :cache-read 0.002 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false
@@ -1415,9 +1457,9 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.034 :output 0.6 :cache-read 0.0165 :cache-write 0}
+    :cost {:input 0.15 :output 0.6 :cache-read 0.003 :cache-write 0}
     :context-window 1048576
-    :max-tokens 943718
+    :max-tokens 393216
     :compat {:supports-developer-role false
              :requires-reasoning-content-on-assistant-messages true
              :thinking-format :openrouter
@@ -1438,9 +1480,9 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.05 :output 0.15 :cache-read 0 :cache-write 0}
+    :cost {:input 0.045 :output 0.15 :cache-read 0.002 :cache-write 0}
     :context-window 1048576
-    :max-tokens 384000
+    :max-tokens 943718
     :compat {:supports-developer-role false
              :requires-reasoning-content-on-assistant-messages true
              :thinking-format :openrouter
@@ -2285,9 +2327,9 @@
     :base-url "https://openrouter.ai/api/v1"
     :reasoning false
     :input [:text :image]
-    :cost {:input 0.08 :output 0.45 :cache-read 0.04 :cache-write 0}
+    :cost {:input 0.08 :output 0.16 :cache-read 0 :cache-write 0}
     :context-window 131072
-    :max-tokens 117964
+    :max-tokens 16384
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -2305,7 +2347,7 @@
                          :minimal "MINIMAL"
                          :off nil}
     :input [:text :image]
-    :cost {:input 0.05625 :output 0.16875 :cache-read 0.028125 :cache-write 0}
+    :cost {:input 0.075 :output 0.225 :cache-read 0.0375 :cache-write 0}
     :context-window 262144
     :max-tokens 235929
     :compat {:supports-developer-role false
@@ -2929,7 +2971,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.15 :output 0.6 :cache-read 0.015 :cache-write 0}
+    :cost {:input 0.075 :output 0.3 :cache-read 0.0075 :cache-write 0}
     :context-window 1048576
     :max-tokens 524288
     :compat {:supports-developer-role false
@@ -2967,8 +3009,8 @@
                          :xhigh "xhigh"}
     :input [:text :image]
     :cost {:input 0.8 :output 3.1 :cache-read 0.05 :cache-write 0}
-    :context-window 1000000
-    :max-tokens 524288
+    :context-window 1048576
+    :max-tokens 943718
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -3390,9 +3432,9 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.207 :output 8.1 :cache-read 0.155 :cache-write 0}
-    :context-window 770000
-    :max-tokens 693000
+    :cost {:input 0.2298 :output 8.991 :cache-read 0.17205 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -3413,6 +3455,28 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 0.372 :output 5.583 :cache-read 0.1 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
+   "moonshotai/kimi-k3.1-pro:tee"
+   {:id "moonshotai/kimi-k3.1-pro:tee"
+    :name "MoonshotAI: Kimi K3.1 Pro (TEE)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 4 :output 20 :cache-read 0.4 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false
@@ -3597,9 +3661,9 @@
     :base-url "https://openrouter.ai/api/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.02 :output 0.096 :cache-read 0.01 :cache-write 0}
+    :cost {:input 0.025 :output 0.1 :cache-read 0.005 :cache-write 0}
     :context-window 262144
-    :max-tokens 65536
+    :max-tokens 235929
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -5364,7 +5428,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.037 :output 0.17 :cache-read 0.0185 :cache-write 0}
+    :cost {:input 0.09 :output 0.36 :cache-read 0 :cache-write 0}
     :context-window 131072
     :max-tokens 117964
     :compat {:thinking-format :openrouter
@@ -5560,6 +5624,28 @@
              :thinking-format :openrouter
              :supports-strict-mode true
              :send-session-affinity-headers true}}
+   "particle-ai/particle-1:free"
+   {:id "particle-ai/particle-1:free"
+    :name "Particle AI: Particle-1 (free)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off "none"
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
    "perceptron/perceptron-mk1.5"
    {:id "perceptron/perceptron-mk1.5"
     :name "Perceptron: Perceptron Mk1.5"
@@ -5716,9 +5802,9 @@
     :base-url "https://openrouter.ai/api/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.09 :output 0.55 :cache-read 0 :cache-write 0}
+    :cost {:input 0.14 :output 0.8 :cache-read 0.05 :cache-write 0}
     :context-window 262144
-    :max-tokens 16384
+    :max-tokens 235929
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -6239,7 +6325,7 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.075 :output 1.56 :cache-read 0.0204 :cache-write 0}
+    :cost {:input 0.04 :output 1.25 :cache-read 0.01632 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false
@@ -6682,6 +6768,28 @@
              :thinking-format :openrouter
              :supports-strict-mode true
              :send-session-affinity-headers true}}
+   "subquadratic/subq-savant-1.5"
+   {:id "subquadratic/subq-savant-1.5"
+    :name "Subquadratic: SubQ Savant 1.5"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0.05 :output 0.25 :cache-read 0.005 :cache-write 0}
+    :context-window 4194304
+    :max-tokens 32768
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
    "tencent/hy4"
    {:id "tencent/hy4"
     :name "Tencent: Hy4"
@@ -6803,6 +6911,28 @@
     :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
+   "thinkingmachines/inkling-2-small:tee"
+   {:id "thinkingmachines/inkling-2-small:tee"
+    :name "Thinking Machines: Inkling 2 Small (TEE)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium "medium"
+                         :minimal "minimal"
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.3 :output 1 :cache-read 0.03 :cache-write 0}
+    :context-window 524288
+    :max-tokens 471859
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -7259,9 +7389,9 @@
     :base-url "https://openrouter.ai/api/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.94 :output 2.95 :cache-read 0.17014 :cache-write 0}
-    :context-window 202752
-    :max-tokens 65535
+    :cost {:input 0.966 :output 3.036 :cache-read 0.1794 :cache-write 0}
+    :context-window 200000
+    :max-tokens 128000
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -7274,7 +7404,7 @@
     :base-url "https://openrouter.ai/api/v1"
     :reasoning true
     :input [:text]
-    :cost {:input 0.94 :output 2.95 :cache-read 0.17014 :cache-write 0}
+    :cost {:input 1.25 :output 4 :cache-read 0.2 :cache-write 0}
     :context-window 202752
     :max-tokens 65535
     :compat {:supports-developer-role false
@@ -7318,7 +7448,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text]
-    :cost {:input 0.0697 :output 1.4 :cache-read 0.0689 :cache-write 0}
+    :cost {:input 0.0774 :output 1.554 :cache-read 0.0765 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false
@@ -7340,7 +7470,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.042 :output 0.184 :cache-read 0.041 :cache-write 0}
+    :cost {:input 0.11 :output 0.6 :cache-read 0.02 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false
@@ -7501,6 +7631,28 @@
              :thinking-format :openrouter
              :supports-strict-mode true
              :send-session-affinity-headers true}}
+   "z-ai/glm-5.3:tee"
+   {:id "z-ai/glm-5.3:tee"
+    :name "Z.ai: GLM 5.3 (TEE)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text]
+    :cost {:input 1.8 :output 5.75 :cache-read 0.45 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
    "z-ai/glm-5.4"
    {:id "z-ai/glm-5.4"
     :name "Z.ai: GLM 5.4"
@@ -7641,9 +7793,9 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.034 :output 0.6 :cache-read 0.0165 :cache-write 0}
+    :cost {:input 0.15 :output 0.6 :cache-read 0.003 :cache-write 0}
     :context-window 1048576
-    :max-tokens 943718
+    :max-tokens 393216
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -7884,9 +8036,31 @@
                          :off "none"
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.207 :output 8.1 :cache-read 0.155 :cache-write 0}
-    :context-window 770000
-    :max-tokens 693000
+    :cost {:input 0.2298 :output 8.991 :cache-read 0.17205 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
+   "~moonshotai/kimi-pro-latest:tee"
+   {:id "~moonshotai/kimi-pro-latest:tee"
+    :name "MoonshotAI: Kimi Pro Latest (TEE)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off "none"
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 4 :output 20 :cache-read 0.4 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
     :compat {:supports-developer-role false
              :thinking-format :openrouter
              :supports-strict-mode true
@@ -8054,7 +8228,7 @@
                          :off nil
                          :xhigh nil}
     :input [:text :image]
-    :cost {:input 0.042 :output 0.184 :cache-read 0.041 :cache-write 0}
+    :cost {:input 0.11 :output 0.6 :cache-read 0.02 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false
@@ -8121,6 +8295,28 @@
                          :xhigh nil}
     :input [:text]
     :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 943718
+    :compat {:supports-developer-role false
+             :thinking-format :openrouter
+             :supports-strict-mode true
+             :send-session-affinity-headers true}}
+   "~z-ai/glm-latest:tee"
+   {:id "~z-ai/glm-latest:tee"
+    :name "Z.ai: GLM Latest (TEE)"
+    :provider :openrouter
+    :api :openai-completions
+    :base-url "https://openrouter.ai/api/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text]
+    :cost {:input 1.8 :output 5.75 :cache-read 0.45 :cache-write 0}
     :context-window 1048576
     :max-tokens 943718
     :compat {:supports-developer-role false

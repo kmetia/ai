@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-20T13:06:56Z"
+ :generated-at "2026-12-22T15:59:15Z"
  :provider {:id :opencode-go
             :name "OpenCode Go"
             :env-vars ["OPENCODE_API_KEY"]
@@ -402,6 +402,30 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 4 :output 20 :cache-read 0.4 :cache-write 4}
+    :context-window 1048576
+    :max-tokens 1048576
+    :compat {:supports-store false
+             :supports-developer-role false
+             :max-tokens-field :max-tokens
+             :supports-strict-mode true
+             :supports-mid-convo-system-messages true
+             :supports-mid-convo-tool-additions true}}
+   "kimi-k3.2-flash"
+   {:id "kimi-k3.2-flash"
+    :name "Kimi K3.2 Flash"
+    :provider :opencode-go
+    :api :openai-completions
+    :base-url "https://opencode.ai/zen/go/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.3 :output 1.2 :cache-read 0.006 :cache-write 0.3}
     :context-window 1048576
     :max-tokens 1048576
     :compat {:supports-store false

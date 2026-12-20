@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:53Z"
+ :generated-at "2026-12-22T15:59:15Z"
  :provider {:id :cloudflare-workers-ai
             :name "Cloudflare Workers AI"
             :env-vars ["CLOUDFLARE_API_KEY" "CLOUDFLARE_ACCOUNT_ID"]
@@ -14,7 +14,7 @@
     :base-url "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 0.06 :output 0.24 :cache-read 0 :cache-write 0}
+    :cost {:input 0.0011 :output 0.0011 :cache-read 0 :cache-write 0}
     :context-window 262140
     :max-tokens 262140
     :compat {:supports-store false

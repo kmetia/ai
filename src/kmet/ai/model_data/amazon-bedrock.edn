@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:53Z"
+ :generated-at "2026-12-22T15:59:15Z"
  :provider {:id :amazon-bedrock
             :name "Amazon Bedrock"
             :env-vars []
@@ -862,6 +862,19 @@
     :context-window 1000000
     :max-tokens 128000
     :compat {:supports-strict-mode true}}
+   "global.anthropic.claude-opus-5-6"
+   {:id "global.anthropic.claude-opus-5-6"
+    :name "Claude Opus 5.6 (Global)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:max "max" :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 5}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "global.anthropic.claude-sonnet-4-5-20250929-v1:0"
    {:id "global.anthropic.claude-sonnet-4-5-20250929-v1:0"
     :name "Claude Sonnet 4.5 (Global)"
@@ -903,6 +916,19 @@
    "global.anthropic.claude-sonnet-5-5"
    {:id "global.anthropic.claude-sonnet-5-5"
     :name "Claude Sonnet 5.5 (Global)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:max "max" :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 2.5}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
+   "global.anthropic.claude-sonnet-5-6"
+   {:id "global.anthropic.claude-sonnet-5-6"
+    :name "Claude Sonnet 5.6 (Global)"
     :provider :amazon-bedrock
     :api :bedrock-converse-stream
     :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
@@ -1273,6 +1299,19 @@
     :cost {:input 2.2 :output 11 :cache-read 0.22 :cache-write 2.75}
     :context-window 1000000
     :max-tokens 128000}
+   "in.anthropic.claude-sonnet-5-6"
+   {:id "in.anthropic.claude-sonnet-5-6"
+    :name "Claude Sonnet 5.6 (India)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:max "max" :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 2.2 :output 11 :cache-read 0.11 :cache-write 2.75}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "in.moonshotai.kimi-k3"
    {:id "in.moonshotai.kimi-k3"
     :name "Kimi K3 (India)"
@@ -2321,6 +2360,19 @@
     :context-window 1000000
     :max-tokens 128000
     :compat {:supports-strict-mode true}}
+   "us.anthropic.claude-opus-5-6"
+   {:id "us.anthropic.claude-opus-5-6"
+    :name "Claude Opus 5.6 (US)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:max "max" :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 4.4 :output 22 :cache-read 0.22 :cache-write 5.5}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
    "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
    {:id "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
     :name "Claude Sonnet 4.5 (US)"
@@ -2362,6 +2414,19 @@
    "us.anthropic.claude-sonnet-5-5"
    {:id "us.anthropic.claude-sonnet-5-5"
     :name "Claude Sonnet 5.5 (US)"
+    :provider :amazon-bedrock
+    :api :bedrock-converse-stream
+    :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"
+    :reasoning true
+    :thinking-level-map {:max "max" :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 2.2 :output 11 :cache-read 0.11 :cache-write 2.75}
+    :context-window 1000000
+    :max-tokens 128000
+    :compat {:supports-strict-mode true}}
+   "us.anthropic.claude-sonnet-5-6"
+   {:id "us.anthropic.claude-sonnet-5-6"
+    :name "Claude Sonnet 5.6 (US)"
     :provider :amazon-bedrock
     :api :bedrock-converse-stream
     :base-url "https://bedrock-runtime.us-east-1.amazonaws.com"

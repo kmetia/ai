@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-20T13:06:56Z"
+ :generated-at "2026-12-22T15:59:15Z"
  :provider {:id :commandcode
             :name "Command Code"
             :env-vars ["CMD_API_KEY"]
@@ -113,6 +113,17 @@
     :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 5}
     :context-window 1000000
     :max-tokens 32768}
+   "claude-opus-5-6"
+   {:id "claude-opus-5-6"
+    :name "Claude Opus 5.6"
+    :provider :commandcode
+    :api :anthropic-messages
+    :base-url "https://api.commandcode.ai/provider"
+    :reasoning false
+    :input [:text]
+    :cost {:input 4 :output 20 :cache-read 0.2 :cache-write 5}
+    :context-window 1000000
+    :max-tokens 32768}
    "claude-sonnet-4-6"
    {:id "claude-sonnet-4-6"
     :name "Claude Sonnet 4.6"
@@ -142,6 +153,17 @@
    "claude-sonnet-5-5"
    {:id "claude-sonnet-5-5"
     :name "Claude Sonnet 5.5"
+    :provider :commandcode
+    :api :anthropic-messages
+    :base-url "https://api.commandcode.ai/provider"
+    :reasoning false
+    :input [:text]
+    :cost {:input 2 :output 10 :cache-read 0.1 :cache-write 2.5}
+    :context-window 1000000
+    :max-tokens 32768}
+   "claude-sonnet-5-6"
+   {:id "claude-sonnet-5-6"
+    :name "Claude Sonnet 5.6"
     :provider :commandcode
     :api :anthropic-messages
     :base-url "https://api.commandcode.ai/provider"
@@ -344,7 +366,7 @@
     :base-url "https://api.commandcode.ai/provider/v1"
     :reasoning false
     :input [:text]
-    :cost {:input 1 :output 3 :cache-read 0.03 :cache-write 0}
+    :cost {:input 1 :output 3 :cache-read 0.03 :cache-write 1.25}
     :context-window 1048576
     :max-tokens 32768}
    "deepseek/deepseek-v4-flash"
@@ -1134,17 +1156,6 @@
     :context-window 1000000
     :max-tokens 128000
     :compat {:thinking-format :openrouter}}
-   "stealth/crux-alpha:free"
-   {:id "stealth/crux-alpha:free"
-    :name "Crux Alpha"
-    :provider :commandcode
-    :api :openai-completions
-    :base-url "https://api.commandcode.ai/provider/v1"
-    :reasoning false
-    :input [:text]
-    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
-    :context-window 1048576
-    :max-tokens 32768}
    "stealth/glyph-cluster:free"
    {:id "stealth/glyph-cluster:free"
     :name "Glyph Cluster"
@@ -1200,6 +1211,17 @@
    "subquadratic/subq-savant-1.4"
    {:id "subquadratic/subq-savant-1.4"
     :name "SubQ Savant 1.4"
+    :provider :commandcode
+    :api :openai-completions
+    :base-url "https://api.commandcode.ai/provider/v1"
+    :reasoning false
+    :input [:text]
+    :cost {:input 0.1 :output 0.5 :cache-read 0.01 :cache-write 0}
+    :context-window 4194304
+    :max-tokens 32768}
+   "subquadratic/subq-savant-1.5"
+   {:id "subquadratic/subq-savant-1.5"
+    :name "SubQ Savant 1.5"
     :provider :commandcode
     :api :openai-completions
     :base-url "https://api.commandcode.ai/provider/v1"
@@ -1428,7 +1450,7 @@
     :input [:text]
     :cost {:input 1.4 :output 4.4 :cache-read 0.26 :cache-write 0}
     :context-window 200000
-    :max-tokens 65535}
+    :max-tokens 128000}
    "zai-org/GLM-5.2"
    {:id "zai-org/GLM-5.2"
     :name "GLM-5.2"
