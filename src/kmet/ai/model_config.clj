@@ -11,8 +11,9 @@
 
    Validation is a manual walker (no TypeBox) producing path-style messages
    ('providers.my-provider.models[0].cost: expected number'), collected
-   rather than thrown. Unknown keys pass (pi's TypeBox schemas allow
-   additional properties).
+   rather than thrown. Unknown keys pass validation (pi's TypeBox schemas
+   allow additional properties); unknown top-level keys are reported as
+   non-fatal warnings.
 
    :accounts declares account aliases — provider ids that mirror a catalog
    provider so one provider can be used with several credentials. An entry
@@ -401,11 +402,26 @@
                [(keyword k) (cond-> v (:provider v) (update :provider keyword))]))
         accounts))
 
+(defn config-warnings
+  "Non-fatal models.edn diagnostics: unknown top-level keys (the schema walker
+   tolerates additional properties, so a misplaced :models map would
+   otherwise be ignored). Returns a vector of messages; empty when clean."
+  [config]
+  (if-not (map? config)
+    []
+    (vec (for [k (sort-by str (remove #{:providers :accounts} (keys config)))]
+           (if (= :models k)
+             (str "unknown key :models at root — models belong under "
+                  ":providers <id> :models [...].")
+             (str "unknown key " (pr-str k) " at root — expected "
+                  ":providers and/or :accounts."))))))
+
 (defn load-config
   "One immutable load of models.edn (global + project merged, project wins —
    pi loads only the global file). Returns {:providers {provider-id config}
-   :accounts {alias-id config} :error str-or-nil}; a parse or schema failure
-   yields :error with empty maps (the registry keeps the built-ins).
+   :accounts {alias-id config} :error str-or-nil :warnings [str]} — :warnings
+   is present only when non-empty (unknown top-level keys). A parse or schema
+   failure yields :error with empty maps (the registry keeps the built-ins).
    AGENT-DIR is the host's root (kmet.app.config/get-agent-dir)."
   [agent-dir]
   (let [paths (models-edn-paths agent-dir)
@@ -415,16 +431,20 @@
       {:providers {} :accounts {} :error (str/join "\n\n" errors)}
       (if (not-any? (fn [{:keys [data error]}] (or data error)) results)
         {:providers {} :accounts {} :error nil}
-        (let [config (reduce (fn [acc {:keys [data]}] (eds/deep-merge acc data)) {} results)]
+        (let [config (reduce (fn [acc {:keys [data]}] (eds/deep-merge acc data)) {} results)
+              warnings (config-warnings config)
+              with-warnings (fn [m] (cond-> m (seq warnings) (assoc :warnings warnings)))]
           (if-let [errors (seq (validate-config config))]
-            {:providers {}
-             :accounts {}
-             :error (str "Invalid models.edn schema:\n"
-                         (str/join "\n" (map #(str "  - " %) errors))
-                         "\n\nFile: " (str/join ", " paths))}
-            {:providers (normalize-provider-ids (or (:providers config) {}))
-             :accounts (normalize-account-ids (or (:accounts config) {}))
-             :error nil}))))))
+            (with-warnings
+              {:providers {}
+               :accounts {}
+               :error (str "Invalid models.edn schema:\n"
+                           (str/join "\n" (map #(str "  - " %) errors))
+                           "\n\nFile: " (str/join ", " paths))})
+            (with-warnings
+              {:providers (normalize-provider-ids (or (:providers config) {}))
+               :accounts (normalize-account-ids (or (:accounts config) {}))
+               :error nil})))))))
 
 (defn load-config!
   "Load models.edn into the config atom; returns the config map. Called at
@@ -504,3 +524,8 @@
   "models.edn load error string (parse/schema), nil when clean."
   []
   (:error @config-atom))
+
+(defn get-warnings
+  "Non-fatal models.edn load warnings (vector), empty when clean."
+  []
+  (or (:warnings @config-atom) []))

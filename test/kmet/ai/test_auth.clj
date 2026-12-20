@@ -1,7 +1,8 @@
 (ns kmet.ai.test-auth
   "Phase 3: credential resolution, env precedence (auth.edn over env, pi env
    order), configured?, and auth.edn persistence."
-  (:require [clojure.test :as t]
+  (:require [clojure.string :as str]
+            [clojure.test :as t]
             [clojure.edn :as edn]
             [babashka.fs :as fs]
             [kmet.ai.auth :as auth]
@@ -163,12 +164,18 @@
     (fn [path]
       (t/testing "non-map content is replaced, not merged (pi settings behavior)"
         (spit path "[1 2 3]\n")
-        (auth/set-credential! :deepseek "sk-1")
+        (let [err (java.io.StringWriter.)]
+          (binding [*err* err] (auth/set-credential! :deepseek "sk-1"))
+          (t/is (str/includes? (str err) "Warning: auth.edn: ignoring ")))
         (t/is (= {:deepseek {:key "sk-1"}} (edn/read-string (slurp path))))
         (t/is (= "sk-1" (auth/resolve-api-key :deepseek))))
-      (t/testing "load-auth! treats non-map content as empty"
+      (t/testing "load-auth! warns and treats non-map content as empty"
         (spit path "[1 2 3]\n")
-        (t/is (= {} (auth/load-auth! (str (fs/parent path)))))))))
+        (let [err (java.io.StringWriter.)
+              loaded (binding [*err* err] (auth/load-auth! (str (fs/parent path))))]
+          (t/is (= {} loaded))
+          (t/is (str/includes? (str err) (str "Warning: auth.edn: ignoring " path)))
+          (t/is (str/includes? (str err) "root value must be a map")))))))
 
 (t/deftest test-load-auth!
   (with-auth-file
@@ -176,6 +183,33 @@
       (spit path "{:opencode-go {:key \"ok-1\"}}\n")
       (t/is (= {:opencode-go {:key "ok-1"}} (auth/load-auth! (str (fs/parent path)))))
       (t/is (= "ok-1" (auth/resolve-api-key :opencode-go))))))
+
+(t/deftest test-load-auth-warns-and-drops-invalid-entries
+  (with-auth-file
+    (fn [path]
+      (spit path (pr-str {:mistral {:type :api-key :key "dummy"}
+                          :other {:api-key "dummy"}
+                          :good {:key "ok"}}))
+      (let [err (java.io.StringWriter.)
+            loaded (binding [*err* err] (auth/load-auth! (str (fs/parent path))))
+            warning (str err)]
+        (t/is (= {:good {:key "ok"}} loaded))
+        (t/is (str/includes? warning "Warning: auth.edn: ignoring :mistral"))
+        (t/is (str/includes? warning "Warning: auth.edn: ignoring :other"))
+        (t/is (not (str/includes? warning "dummy"))
+              "the warning never echoes credential values")))))
+
+(t/deftest test-load-auth-warns-on-parse-error
+  (with-auth-file
+    (fn [path]
+      (spit path "{:mistral {:key \"unterminated")
+      (let [err (java.io.StringWriter.)
+            loaded (binding [*err* err] (auth/load-auth! (str (fs/parent path))))
+            warning (str err)]
+        (t/is (= {} loaded))
+        (t/is (str/includes? warning (str "Warning: auth.edn: ignoring " path)))
+        (t/is (not (str/includes? warning "unterminated"))
+              "the warning does not echo the file content")))))
 
 (t/deftest test-auth-file-pretty-format
   (with-auth-file

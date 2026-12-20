@@ -146,7 +146,9 @@
       (future
         (when-let [on-error (:on-error opts)]
           (on-error (str "No API key for " (name provider)
-                         ". Set the key in ~/.kmet/agent/auth.edn."))))
+                         ". Set the key in "
+                         (or (auth/loaded-auth-file-path) "auth.edn")
+                         " or the appropriate environment variable."))))
 
       :else
       (let [m (models/get-model provider model)

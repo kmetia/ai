@@ -191,6 +191,29 @@
           (t/is (= [:string-prov] (keys (:providers config))))
           (t/is (= "https://x/v1" (get-in config [:providers :string-prov :base-url]))))))))
 
+(t/deftest test-unknown-root-key-warnings
+  (t/testing "known top-level keys produce no warnings"
+    (t/is (= [] (mc/config-warnings {:providers {} :accounts {}}))))
+  (t/testing "a root :models map warns with placement guidance"
+    (t/is (= ["unknown key :models at root — models belong under :providers <id> :models [...]."]
+             (mc/config-warnings {:providers {} :models {}}))))
+  (t/testing "other unknown root keys warn generically"
+    (t/is (= ["unknown key :extra at root — expected :providers and/or :accounts."]
+             (mc/config-warnings {:providers {} :extra 1})))))
+
+(t/deftest test-load-unknown-root-key-warns-and-keeps-providers
+  (with-models-edn-paths
+    (fn [agent-dir global _project]
+      (write! global (str "{:providers {:my {:base-url \"https://x/v1\" :api :openai-completions\n"
+                          "                      :models [{:id \"m1\"}]}}\n"
+                          " :models {\"m1\" {:id \"m1\" :provider :my}}}\n"))
+      (let [config (mc/load-config! agent-dir)]
+        (t/is (nil? (:error config)))
+        (t/is (= [{:id "m1"}] (get-in config [:providers :my :models])))
+        (t/is (= ["unknown key :models at root — models belong under :providers <id> :models [...]."]
+                 (:warnings config)))
+        (t/is (= (:warnings config) (mc/get-warnings)))))))
+
 ;; ─── Account aliases ───────────────────────────────────────────────────────
 
 (t/deftest test-account-config-load

@@ -806,6 +806,11 @@
            (when (and config-error (seq comp-errors)) "\n\n")
            (str/join "\n\n" comp-errors)))))
 
+(defn get-model-config-warnings
+  "Non-fatal models.edn load warnings (unknown top-level keys), vector."
+  []
+  (model-config/get-warnings))
+
 ;; ─── Config interop ────────────────────────────────────────────────────────
 
 (defn resolve-config-model

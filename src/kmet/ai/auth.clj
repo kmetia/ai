@@ -128,6 +128,13 @@
   [agent-dir]
   (agent-dir-path agent-dir "auth.edn"))
 
+(defn loaded-auth-file-path
+  "The auth file path the loaded store lives in, or nil when load-auth! has
+   not run. For host-facing diagnostics that name the file to edit."
+  []
+  (when-let [root @auth-root]
+    (auth-file-path root)))
+
 (defn- store-path
   "The auth file the loaded store lives in; throws when no `load-auth!` ran,
    so a write can never invent a path."
@@ -137,12 +144,27 @@
     (throw (ex-info "kmet.ai.auth: no auth file — call (load-auth! <agent-dir>) first"
                     {:type :kmet.ai/no-auth-root}))))
 
+(defn- warn-invalid-credential!
+  "Warn on stderr about an auth.edn entry dropped by load-auth!. Never
+   echoes the entry value (it may hold a secret)."
+  [provider]
+  (binding [*out* *err*]
+    (println (str "Warning: auth.edn: ignoring " (pr-str provider)
+                  " — expected {:key \"...\"} or an OAuth credential"))))
+
+(defn- warn-auth-file!
+  "Warn on stderr about an auth.edn file that cannot be read (parse error or
+   non-map root); the caller treats the store as empty."
+  [path e]
+  (binding [*out* *err*]
+    (println (str "Warning: auth.edn: ignoring " path " — " (ex-message e)))))
+
 (defn valid-credential?
-  "Validate an auth.edn entry (pi auth-storage parse: non-object entries
-   throw): the api-key shape {:key string?} (key optional — pi
-   ApiKeyCredential.key is optional) or the oauth shape {:type :oauth with
-   string :access/:refresh and a finite number :expires}. Non-map entries
-   are invalid — a stored entry is always a map."
+  "Validate an auth.edn entry: the api-key shape {:key string?} (key
+   optional — pi ApiKeyCredential.key is optional; unknown keys such as
+   {:api-key \"...\"} are not an api-key entry) or the oauth shape
+   {:type :oauth with string :access/:refresh and a finite number :expires}.
+   Non-map entries are invalid — a stored entry is always a map."
   [credential]
   (if (not (map? credential))
     false
@@ -158,18 +180,27 @@
              (let [x (double (:expires credential))]
                (and (not (Double/isNaN x))
                     (not (Double/isInfinite x)))))
-        (or (nil? (:key credential)) (string? (:key credential)))))))
+        (and (every? #{:key} (keys credential))
+             (or (nil? (:key credential)) (string? (:key credential))))))))
 
 (defn load-auth!
   "Load <agent-dir>/auth.edn into the auth atom and remember AGENT-DIR as the
-   store's root (the writers persist to it); returns the auth map. Called at
+   store's root (the writers persist to it); returns the auth map. A
+   malformed file or invalid entry is ignored with a warning. Called at
    startup (config/load-config); /login and /logout refresh the atom directly
    after their own write. AGENT-DIR is the host's (cfg/get-agent-dir); it is
-   validated before it is recorded, so a rejected root leaves the store as it
-   was."
+   validated before it is recorded, so a rejected root leaves the store as
+   it was."
   [agent-dir]
   (let [path (auth-file-path agent-dir)
-        auth (cred/read-edn-map path {:validate valid-credential?})]
+        raw (cred/read-edn-map path {:on-error warn-auth-file!})
+        auth (into {}
+                   (keep (fn [[provider credential]]
+                           (if (valid-credential? credential)
+                             [provider credential]
+                             (do (warn-invalid-credential! provider)
+                                 nil))))
+                   raw)]
     (reset! auth-root (str agent-dir))
     (reset! auth-atom (or auth {}))
     (or auth {})))
@@ -184,7 +215,9 @@
    file lock — read-modify-write is serialized, so concurrent writers can't
    lose each other's updates (pi: SettingsStorage.withLock)."
   [f]
-  (let [updated (cred/update-edn-map! (store-path) f {:validate valid-credential?})]
+  (let [updated (cred/update-edn-map! (store-path) f
+                                      {:validate valid-credential?
+                                       :on-error warn-auth-file!})]
     (reset! auth-atom updated)
     updated))
 
