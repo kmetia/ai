@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:53Z"
+ :generated-at "2026-12-20T13:06:56Z"
  :provider {:id :fireworks
             :name "Fireworks AI"
             :env-vars ["FIREWORKS_API_KEY"]
@@ -276,9 +276,24 @@
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
              :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/models/ultramarine-1-flash"
+   {:id "accounts/fireworks/models/ultramarine-1-flash"
+    :name "Ultramarine 1 Flash"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 131072
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
    "accounts/fireworks/models/ultramarine-1-flash-us"
    {:id "accounts/fireworks/models/ultramarine-1-flash-us"
-    :name "Ultramarine 1 Flash"
+    :name "Ultramarine 1 Flash (legacy -us ID)"
     :provider :fireworks
     :api :anthropic-messages
     :base-url "https://api.fireworks.ai/inference"
@@ -606,6 +621,21 @@
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false
              :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/glm-5p3-flash-ultrafast"
+   {:id "accounts/fireworks/routers/glm-5p3-flash-ultrafast"
+    :name "GLM 5.3 Flash Ultra-fast"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 131072
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
    "accounts/fireworks/routers/glm-5p3-flash-us"
    {:id "accounts/fireworks/routers/glm-5p3-flash-us"
     :name "GLM 5.3 Flash (US)"
@@ -827,6 +857,21 @@
     :cost {:input 0.3 :output 1.2 :cache-read 0.06 :cache-write 0}
     :context-window 512000
     :max-tokens 512000
+    :compat {:supports-long-cache-retention false
+             :send-session-affinity-headers true
+             :supports-cache-control-on-tools false
+             :supports-eager-tool-input-streaming false}}
+   "accounts/fireworks/routers/minimax-m3p1-flash-spot"
+   {:id "accounts/fireworks/routers/minimax-m3p1-flash-spot"
+    :name "MiniMax-M3.1-Flash Spot"
+    :provider :fireworks
+    :api :anthropic-messages
+    :base-url "https://api.fireworks.ai/inference"
+    :reasoning true
+    :input [:text :image]
+    :cost {:input 0.075 :output 0.3 :cache-read 0.0075 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 524288
     :compat {:supports-long-cache-retention false
              :send-session-affinity-headers true
              :supports-cache-control-on-tools false

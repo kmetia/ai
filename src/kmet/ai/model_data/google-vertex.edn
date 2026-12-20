@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-05T19:21:47Z"
+ :generated-at "2026-12-20T13:06:56Z"
  :provider {:id :google-vertex
             :name "Google Vertex AI"
             :env-vars ["GOOGLE_CLOUD_API_KEY"]
@@ -30,18 +30,6 @@
     :cost {:input 0.25 :output 1.5 :cache-read 0.025 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
-   "gemini-3.1-flash-lite-image"
-   {:id "gemini-3.1-flash-lite-image"
-    :name "Nano Banana 2 Lite"
-    :provider :google-vertex
-    :api :google-vertex
-    :base-url "https://{location}-aiplatform.googleapis.com"
-    :reasoning true
-    :thinking-level-map {:off nil}
-    :input [:text :image]
-    :cost {:input 0.25 :output 1.5 :cache-read 0.025 :cache-write 0}
-    :context-window 65536
-    :max-tokens 4096}
    "gemini-3.1-pro-preview"
    {:id "gemini-3.1-pro-preview"
     :name "Gemini 3.1 Pro Preview"
@@ -115,7 +103,7 @@
     :reasoning true
     :thinking-level-map {:off nil}
     :input [:text :image]
-    :cost {:input 0.75 :output 3.75 :cache-read 0.075 :cache-write 0}
+    :cost {:input 1.5 :output 7.5 :cache-read 0.15 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
    "gemini-3.7-flash"
@@ -127,7 +115,7 @@
     :reasoning true
     :thinking-level-map {:off nil}
     :input [:text :image]
-    :cost {:input 0.75 :output 3.75 :cache-read 0.075 :cache-write 0}
+    :cost {:input 1.5 :output 7.5 :cache-read 0.15 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
    "gemini-3.8-flash"
@@ -139,7 +127,7 @@
     :reasoning true
     :thinking-level-map {:off nil}
     :input [:text :image]
-    :cost {:input 0.75 :output 3.75 :cache-read 0.075 :cache-write 0}
+    :cost {:input 1.5 :output 7.5 :cache-read 0.15 :cache-write 0}
     :context-window 1048576
     :max-tokens 65536}
    "gemini-4-argon"

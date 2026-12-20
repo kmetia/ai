@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:53Z"
+ :generated-at "2026-12-20T13:06:56Z"
  :provider {:id :mistral
             :name "Mistral"
             :env-vars ["MISTRAL_API_KEY"]
@@ -126,7 +126,7 @@
     :input [:text :image]
     :cost {:input 0.21 :output 0.6 :cache-read 0.025 :cache-write 0}
     :context-window 1048576
-    :max-tokens 262144}
+    :max-tokens 256000}
    "mistral-5-nano"
    {:id "mistral-5-nano"
     :name "Mistral 5 Nano"
@@ -137,7 +137,7 @@
     :input [:text :image]
     :cost {:input 0.105 :output 0.3 :cache-read 0.0125 :cache-write 0}
     :context-window 1048576
-    :max-tokens 262144}
+    :max-tokens 256000}
    "mistral-large-2512"
    {:id "mistral-large-2512"
     :name "Mistral Large 3"

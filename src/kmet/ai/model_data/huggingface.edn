@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:53Z"
+ :generated-at "2026-12-20T13:06:56Z"
  :provider {:id :huggingface
             :name "Hugging Face"
             :env-vars ["HF_TOKEN"]
@@ -21,7 +21,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.78 :output 2.34 :cache-read 0.02574 :cache-write 0}
+    :cost {:input 0.9 :output 2.7 :cache-read 0.0297 :cache-write 0}
     :context-window 1048576
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -395,7 +395,7 @@
     :base-url "https://router.huggingface.co/v1"
     :reasoning true
     :input [:text :image]
-    :cost {:input 0.12 :output 0.9 :cache-read 0.108 :cache-write 0}
+    :cost {:input 0.1 :output 0.89 :cache-read 0.035 :cache-write 0}
     :context-window 262144
     :max-tokens 65536
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -435,25 +435,6 @@
     :input [:text :image]
     :cost {:input 0.04 :output 1.35 :cache-read 0.018 :cache-write 0}
     :context-window 1000000
-    :max-tokens 131072
-    :compat {:supports-developer-role false :supports-strict-mode true}}
-   "Qwen/Qwen3.8-Flash-Next"
-   {:id "Qwen/Qwen3.8-Flash-Next"
-    :name "Qwen3.8 Flash Next"
-    :provider :huggingface
-    :api :openai-completions
-    :base-url "https://router.huggingface.co/v1"
-    :reasoning true
-    :thinking-level-map {:high nil
-                         :low "low"
-                         :max nil
-                         :medium "medium"
-                         :minimal nil
-                         :off nil
-                         :xhigh "xhigh"}
-    :input [:text :image]
-    :cost {:input 0.15 :output 0.5 :cache-read 0.03 :cache-write 0}
-    :context-window 262144
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "Qwen/Qwen4-35B-A3B"
@@ -671,7 +652,7 @@
                          :off "none"
                          :xhigh "xhigh"}
     :input [:text]
-    :cost {:input 0.888188 :output 1.5082 :cache-read 0.2 :cache-write 0}
+    :cost {:input 0.881228 :output 1.5082 :cache-read 0.2 :cache-write 0}
     :context-window 1048576
     :max-tokens 393216
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -788,7 +769,7 @@
                          :minimal "MINIMAL"
                          :off nil}
     :input [:text :image]
-    :cost {:input 0.08 :output 0.22 :cache-read 0.045 :cache-write 0}
+    :cost {:input 0.05625 :output 0.16875 :cache-read 0.028125 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -805,7 +786,7 @@
                          :minimal "MINIMAL"
                          :off nil}
     :input [:text :image]
-    :cost {:input 0.096 :output 0.288 :cache-read 0.08 :cache-write 0}
+    :cost {:input 0.108 :output 0.324 :cache-read 0.09 :cache-write 0}
     :context-window 262144
     :max-tokens 32768
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -912,6 +893,25 @@
     :context-window 524288
     :max-tokens 16384
     :compat {:supports-developer-role false :supports-strict-mode true}}
+   "meta-models/Muse-Glimmer-1.5-30B"
+   {:id "meta-models/Muse-Glimmer-1.5-30B"
+    :name "Muse Glimmer 1.5"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max nil
+                         :medium "medium"
+                         :minimal nil
+                         :off nil
+                         :xhigh "xhigh"}
+    :input [:text :image]
+    :cost {:input 0.3 :output 1.2 :cache-read 0.04 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 1048576
+    :compat {:supports-developer-role false :supports-strict-mode true}}
    "meta-models/Muse-Glimmer-30B"
    {:id "meta-models/Muse-Glimmer-30B"
     :name "Muse Glimmer 30B"
@@ -927,7 +927,7 @@
                          :off nil
                          :xhigh "xhigh"}
     :input [:text :image]
-    :cost {:input 0.13 :output 0.9 :cache-read 0.02 :cache-write 0}
+    :cost {:input 0.3 :output 1.2 :cache-read 0.04 :cache-write 0}
     :context-window 131072
     :max-tokens 131072
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -966,6 +966,44 @@
                          :xhigh nil}
     :input [:text :image]
     :cost {:input 0.7 :output 2.1 :cache-read 0.07 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
+    :compat {:supports-developer-role false :supports-strict-mode true}}
+   "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   {:id "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    :name "Mistral 5 Flash"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.105 :output 0.3 :cache-read 0.0125 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 262144
+    :compat {:supports-developer-role false :supports-strict-mode true}}
+   "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+   {:id "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    :name "Mistral 5 Nano"
+    :provider :huggingface
+    :api :openai-completions
+    :base-url "https://router.huggingface.co/v1"
+    :reasoning true
+    :thinking-level-map {:high "high"
+                         :low "low"
+                         :max "max"
+                         :medium nil
+                         :minimal nil
+                         :off nil
+                         :xhigh nil}
+    :input [:text :image]
+    :cost {:input 0.0525 :output 0.15 :cache-read 0.00625 :cache-write 0}
     :context-window 1048576
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
@@ -1102,7 +1140,7 @@
     :reasoning true
     :input [:text]
     :cost {:input 0.025 :output 0.1 :cache-read 0.005 :cache-write 0}
-    :context-window 1048576
+    :context-window 262144
     :max-tokens 262144
     :compat {:supports-developer-role false :supports-strict-mode true}}
    "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
