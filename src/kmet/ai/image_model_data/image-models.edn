@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-18T09:13:54Z"
+ :generated-at "2026-12-23T11:41:37Z"
  :provider {:id :openrouter :name "OpenRouter"}
  :models
  {"black-forest-labs/flux-3-1-image"
@@ -199,6 +199,15 @@
    :base-url "https://openrouter.ai/api/v1"
    :input [:image :text]
    :cost {:input 1.5 :output 7.5 :cache-read 0 :cache-write 0}
+   :output [:image :text]}
+  "google/gemini-nano-banana-3:batch"
+  {:id "google/gemini-nano-banana-3:batch"
+   :name "Google: Nano Banana 3 (batch)"
+   :provider :openrouter
+   :api :openrouter-images
+   :base-url "https://openrouter.ai/api/v1"
+   :input [:image :text]
+   :cost {:input 0.75 :output 3.75 :cache-read 0.075 :cache-write 0}
    :output [:image :text]}
   "krea/k3-edit"
   {:id "krea/k3-edit"
@@ -671,6 +680,15 @@
   "sourceful/riverflow-v2.6-pro"
   {:id "sourceful/riverflow-v2.6-pro"
    :name "Sourceful: Riverflow V2.6 Pro"
+   :provider :openrouter
+   :api :openrouter-images
+   :base-url "https://openrouter.ai/api/v1"
+   :input [:text :image]
+   :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+   :output [:image]}
+  "sourceful/riverflow-v2.7-pro"
+  {:id "sourceful/riverflow-v2.7-pro"
+   :name "Sourceful: Riverflow V2.7 Pro"
    :provider :openrouter
    :api :openrouter-images
    :base-url "https://openrouter.ai/api/v1"

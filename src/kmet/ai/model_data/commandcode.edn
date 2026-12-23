@@ -1,5 +1,5 @@
 {:schema-version 1
- :generated-at "2026-12-22T15:59:15Z"
+ :generated-at "2026-12-23T11:41:35Z"
  :provider {:id :commandcode
             :name "Command Code"
             :env-vars ["CMD_API_KEY"]
@@ -1156,6 +1156,17 @@
     :context-window 1000000
     :max-tokens 128000
     :compat {:thinking-format :openrouter}}
+   "stealth/crux-alpha:free"
+   {:id "stealth/crux-alpha:free"
+    :name "Crux Alpha"
+    :provider :commandcode
+    :api :openai-completions
+    :base-url "https://api.commandcode.ai/provider/v1"
+    :reasoning false
+    :input [:text]
+    :cost {:input 0 :output 0 :cache-read 0 :cache-write 0}
+    :context-window 1048576
+    :max-tokens 32768}
    "stealth/glyph-cluster:free"
    {:id "stealth/glyph-cluster:free"
     :name "Glyph Cluster"
